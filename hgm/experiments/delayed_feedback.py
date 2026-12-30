@@ -14,7 +14,7 @@ def series(phi, seed_noise, tau=None, phi2=None, jump=0.0):
 
 
 def signals(y, coef, ref):
-    n = len(y); L = np.full(n, np.nan); rev = np.full(n, np.nan)
+    n = len(y); rev = np.full(n, np.nan)
     fc = {}
     for o in range(T0, n - H):
         hist = list(y[o - P:o]); out = []

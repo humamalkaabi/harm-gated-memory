@@ -1,5 +1,4 @@
 import glob, json, os, statistics as st, sys
-import numpy as np
 from scipy.stats import binomtest
 from hgm import paths as HP
 

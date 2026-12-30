@@ -1,5 +1,3 @@
-from hgm import paths as HP
-import sys
 import torch, torch.nn as nn
 from hgm.models.memory import MemForecaster
 

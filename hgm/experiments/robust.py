@@ -48,7 +48,7 @@ def pretrain(model, zt, tr, va, H, seed, steps=None, bs=32):
 
 
 def online(model, zt, t0, t1, H, lr):
-    model = copy.deepcopy(model); model.eval(); ci = CHANNEL_INDEPENDENT[model.name]
+    model = copy.deepcopy(model); model.eval()
     opt = torch.optim.Adam(model.parameters(), lr=lr) if lr > 0 else None
     N = zt.shape[0]; Y = np.zeros((t1 - t0, N, H), np.float32); mse = np.full(t1 - t0, np.nan)
     for i, t in enumerate(range(t0, t1)):

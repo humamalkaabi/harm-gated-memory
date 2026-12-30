@@ -61,8 +61,7 @@ def h6(data, seed, gate_dir):
 
 def h7(data, seed, path):
     aR, Wd, nv, tr = dev_uq.main(data, H, seed, path=path)
-    n, B, _ = aR.shape; R = None
-    G = dict(np.load(path)) if path else None
+    n, B, _ = aR.shape
     from hgm.data import load
     z, tr_, va, end = load(data); A = np.load(path)["A"]; tgt = np.stack([z[t:t + H].T for t in range(tr_, tr_ + n)])
     L = ((A - tgt) ** 2).mean(2); te = slice(nv + 720, n - 168 - H)

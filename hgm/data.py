@@ -1,7 +1,6 @@
 from hgm import paths as HP
 import gzip, numpy as np, pandas as pd
 
-import os
 ROOT = HP.DATA
 
 

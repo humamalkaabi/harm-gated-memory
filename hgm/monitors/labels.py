@@ -1,10 +1,9 @@
 from hgm import paths as HP
-import argparse, json, os, sys
+import argparse, json, os
 import numpy as np, torch
 from scipy.stats import spearmanr
 from hgm.data import load
 from hgm.models.forecaster import BenchMem, views
-from hgm.models.controllers import Ctrl
 torch.set_grad_enabled(False); torch.set_num_threads(1)
 
 

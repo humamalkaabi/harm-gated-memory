@@ -38,7 +38,7 @@ def main():
         n, warm = 3000, 720
         fails += check("Bayesian and LCB gates (corrected)", lambda a, b: U.gates_pair(a, b, H, warm), H, warm, n) > 0
         ctrl = check("Bayesian gate, pre-correction (control)", lambda a, b: gates_pair_precorrection(a, b, H, warm), H, warm, n, 400)
-        B, K = 1, 2
+        B = 1
         Y = {k: RNG.normal(size=(n, B, H)) for k in ("P", "X")}; tgt = RNG.normal(size=(n, B, H))
         for kind, par in (("hedge", 0.1), ("switch", 168)):
             _, w0 = gate(Y, tgt, H, ["P", "X"], kind, par, nval=warm); bad = 0
@@ -47,7 +47,7 @@ def main():
                 _, w1 = gate(Y, t2, H, ["P", "X"], kind, par, nval=warm); bad += int(not np.isclose(w0[i], w1[i]).all())
             print(f"  {kind + ' gate':38} H={H:3}: {'CAUSAL' if bad == 0 else f'LOOK-AHEAD at {bad}/50 decisions'}"); fails += bad > 0
         fails += check("disagreement-aware gate (m-hat)", lambda a, b: {"m": ewma_revealed((a - b)[:, None], H)[:, 0]}, H, warm, n) > 0
-        d0 = deployable_choice({"P": np.ones(n), "X": np.ones(n) * 2}, H, warm); bad = 0
+        bad = 0
         for _ in range(50):
             lP, lX = RNG.normal(size=n) ** 2, RNG.normal(size=n) ** 2
             c0 = deployable_choice({"P": lP, "X": lX}, H, warm)

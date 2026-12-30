@@ -1,5 +1,5 @@
 from hgm import paths as HP
-import re, subprocess, sys
+import re
 
 W, Hc = 2000, 1180
 o = []

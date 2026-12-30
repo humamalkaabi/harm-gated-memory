@@ -1,5 +1,5 @@
 from hgm import paths as HP
-import glob, json, os, re, numpy as np
+import glob, json, os, numpy as np
 from scipy.stats import binomtest
 
 def same_proceed(f):

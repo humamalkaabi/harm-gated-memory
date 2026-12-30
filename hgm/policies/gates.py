@@ -1,5 +1,5 @@
 from hgm import paths as HP
-import sys, numpy as np, torch, json
+import sys, numpy as np, torch
 from hgm.data import load
 from hgm.models.forecaster import BenchMem
 from hgm.online import run, EMC, FROZEN

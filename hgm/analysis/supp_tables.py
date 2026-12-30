@@ -27,7 +27,7 @@ Setting & Measure & Runs & Risk & Persistence & Surprise & Risk$>$surprise & Ris
             c1 = sum(x["lo(risk-surprise)"] > 0 for x in X); c2 = sum(x["lo(risk-err_day)"] > 0 for x in X)
             L.append(f"{name if i == 0 else ''} & {meas} & {n} & {med(rs):.2f} & {med(ps):.2f} & {min(ss):.2f} to {max(ss):.2f} & {c1}/{n} & {c2}/{n} \\\\")
     L += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
-    return "\n".join(L).replace("-0.", "-0.").replace(" -", " $-$").replace("$-$0", "$-$0") if False else "\n".join(L)
+    return "\n".join(L)
 
 
 def change_vs_harm():

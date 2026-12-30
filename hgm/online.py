@@ -1,5 +1,5 @@
 from hgm import paths as HP
-import argparse, json, os, sys, time, copy
+import argparse, json, os, time, copy
 import numpy as np, torch
 from hgm.data import load
 from hgm.models.forecaster import BenchMem, views

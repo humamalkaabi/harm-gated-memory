@@ -27,7 +27,7 @@ def main(data="ETTh1", H=24, seed=1, out=True):
     vs = slice(H, va - tr)
     Eb = online_errors_fs(m, zt, tr, T1, 1.0); Ef = online_errors_fs(m, zt, tr, T1, 5.0)
     Ep, _ = D.online_errors(p, zt, tr, T1, False); _, s = D.online_errors(m, zt, tr, T1, True)
-    rb, rf = lead_avg(Eb), lead_avg(Ef)
+    rb = lead_avg(Eb)
     eb, ef, ep = D.stdz(Eb, vs), D.stdz(Ef, vs), D.stdz(Ep, vs)
     sig = dict(s=s, e=eb, cus_x=D.cusum(eb - ep, 0.25), reg=D.cusum(zs(eb - ef, vs), 0.25))
     n = rb.shape[0]; B = rb.shape[1]

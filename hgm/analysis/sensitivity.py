@@ -149,7 +149,7 @@ def gate_bound(data, seed, H=24, warm=720, max_var=64):
         Vi = V[idx]; lp, lx = L["P"][idx], L[X][idx]
         loss = lambda w: (1 - w) * lp + w * lx - w * (1 - w) * Vi
         w_or = np.clip(0.5 + mh / (2 * Vi), 0, 1)
-        grid = np.linspace(0, 1, 101); lc = np.array([loss(c).mean(0) for c in grid]); cb = grid[lc.argmin(0)]
+        grid = np.linspace(0, 1, 101); lc = np.array([loss(c).mean(0) for c in grid])
         l_half, l_best = loss(0.5).mean(), np.mean([lc[:, b].min() for b in range(B)])
         out[X] = dict(realised_oracle_vs_avg_pct=round(100 * (l_half - loss(w_or).mean()) / l_half, 3),
                       realised_oracle_vs_best_static_pct=round(100 * (l_best - loss(w_or).mean()) / l_best, 3),

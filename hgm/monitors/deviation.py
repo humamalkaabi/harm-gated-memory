@@ -1,5 +1,5 @@
 from hgm import paths as HP
-import sys, json, numpy as np, torch
+import json, numpy as np, torch
 from hgm.data import load
 from hgm.models.forecaster import BenchMem, views
 from hgm.monitors.labels import labels, auroc

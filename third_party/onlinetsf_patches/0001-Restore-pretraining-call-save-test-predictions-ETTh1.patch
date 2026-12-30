@@ -79,7 +79,7 @@ diff --git a/settings.py b/settings.py
 index 870df98..a13a2dc 100644
 --- a/settings.py
 +++ b/settings.py
-@@ -142,7 +142,7 @@ def get_hyperparams(data, model, args, reduce_bs=True):
+@@ -142,6 +142,6 @@ def get_hyperparams(data, model, args, reduce_bs=True):
  
  pretrain_lr_online_dict = {
       'TCN': {'ECL': 0.003, 'ETTh2': 0.003, 'ETTm1': 0.001, 'Weather': 0.001, 'Traffic': 0.003},
@@ -87,7 +87,6 @@ index 870df98..a13a2dc 100644
 +     'TCN_RevIN': {'ETTh1': 0.003, 'ECL': 0.003, 'ETTh2': 0.001, 'ETTm1': 0.0001, 'Weather': 0.001, 'Traffic': 0.003},
       'TCN_Ensemble': {'ECL': 0.003, 'ETTh2': 0.003, 'ETTm1': 0.0003, 'Weather': 0.001, 'Traffic': 0.003},
       'FSNet_RevIN': {'ECL': 0.003, 'ETTh2': 0.003, 'ETTm1': 0.001, 'Weather': 0.003, 'Traffic': 0.003},
-     'GPT4TS': {'ETTh2': 0.0001, 'ETTm1': 0.0001, 'Traffic': 0.001, 'Weather': 0.0001, 'ECL': 0.0001},
 -- 
 2.43.0
 

@@ -1,5 +1,4 @@
-import glob, json, os, re, sys
-from collections import defaultdict
+import glob, json, os, re
 import numpy as np
 from hgm import paths as HP
 

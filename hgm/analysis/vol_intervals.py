@@ -5,7 +5,6 @@ from hgm import paths as HP
 from hgm.data import load
 from hgm.uncertainty import intervals as UQ
 from hgm.analysis.review_intervals import aci, A_ALPHA
-from hgm.experiments.harm_detection import SPD
 
 P = 16
 
