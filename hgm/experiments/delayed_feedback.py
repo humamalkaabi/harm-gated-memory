@@ -1,6 +1,6 @@
 from hgm import paths as HP
 import json, numpy as np
-from hgm.monitors.labels import auroc
+from hgm.monitors.auroc import auroc
 rng = np.random.default_rng(42); P, H, T0, TAU, T1, NP = 4, 24, 600, 800, 1000, 300
 d = 16; R1 = rng.standard_normal((d, P)); R2 = rng.standard_normal((d, P))
 
@@ -42,7 +42,6 @@ for i in range(NP):
     yA = series(phi, 1000 + i); yB = series(phi, 1000 + i, TAU, phi2, jump)
     assert np.allclose(yA[:TAU], yB[:TAU])
     X = np.stack([yA[t - P:t][::-1] for t in range(P, T0)]); coef = np.linalg.lstsq(X, yA[P:T0], rcond=None)[0]
-    ref = 0.25 * H
     SA.append(signals(yA, coef, 1.0)); SB.append(signals(yB, coef, 1.0))
 for k in range(-24, 97, 4):
     t = TAU + k

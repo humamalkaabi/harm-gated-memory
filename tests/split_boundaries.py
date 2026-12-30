@@ -9,7 +9,7 @@ for data in ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather", "ECL", "Traffic"]:
     for H in (24, 48, 96):
         last = lambda t: t + H - 1
         checks = {
-            "train targets < tr": True,
+            "train targets < tr": last(tr - H) < tr,
             "early stopping targets < va": last(va - H) < va,
             "harm reference targets < va": last(va - H - 1) < va,
             "interval calibration targets < va": last(va - H - 1) < va,

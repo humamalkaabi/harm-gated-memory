@@ -1,7 +1,7 @@
 from hgm import paths as HP
 import json, glob, sys, numpy as np
 from scipy.stats import wilcoxon
-from hgm.monitors.labels import auroc
+from hgm.monitors.auroc import auroc
 
 P = 5; rng = np.random.default_rng(0); d = 16
 R1 = rng.standard_normal((d, P)); R2 = rng.standard_normal((d, P))

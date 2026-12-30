@@ -24,8 +24,8 @@ risk protect against harm.
 |---|---|---|
 | H1 | revealed risk anticipates harm better than memory surprise | 16 / 19 |
 | H1 | the upper 95% bound of the AUROC of surprise is below 0.55 | 7 / 19 |
-| H2 | past paired losses are equivalent to chance in predicting utility (TOST) | 76 / 114 comparisons |
-| H2 | every utility gate stays within 0.5% of the static average | 0 / 19 |
+| H2 | past paired losses are equivalent to chance in predicting utility (TOST) | 71 / 114 comparisons |
+| H2 | every utility gate stays within 0.5% of the static average | 2 / 19 |
 | H3 | risk-scaled ACI raises coverage during harm | 19 / 19 |
 | H3 | its Winkler ratio to ACI stays below 1.05 | 11 / 19 |
 
@@ -52,10 +52,11 @@ harm-gated-memory/
 │   ├── paths.py               every file location in one place
 │   ├── models/                memory (Titans, Gated DeltaNet, TTT-Linear, deep memory),
 │   │                          forget-and-recall controller, forecaster, PatchTST and iTransformer
-│   ├── monitors/              harm labels, revealed-risk monitor, drift detectors, memory streams
+│   ├── monitors/              surprise of the memory with input-only writes; AUROC
 │   ├── policies/              policies A, B and C; Hedge, LCB and Bayesian utility gates
 │   ├── uncertainty/           split conformal, ACI, risk-scaled ACI, Bayesian intervals
-│   ├── experiments/           one module per experiment of the paper (H1, H2, H3 and controls)
+│   ├── experiments/           one module per experiment; harm_detection.py holds the harm labels,
+│   │                          the revealed-risk monitor and the drift detectors of H1
 │   └── analysis/              statistics (block bootstrap, TOST, Holm), tables and figures
 ├── tests/                     causality of every online decision rule; split boundaries
 ├── scripts/                   run everything, reproduce the paper

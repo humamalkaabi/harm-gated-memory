@@ -7,7 +7,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT); sys.path.insert(0, ROOT)
 from hgm import paths as HP
 
-PHASE3 = ["ETTm1", "Weather", "ECL", "Traffic"]
 BIG = threading.Semaphore(1)
 SEEDS = [1, 2, 3]
 
@@ -105,12 +104,10 @@ def _evaluate(d, s, H, harm_all):
         if train(d, s, k, H): step(f"FAILED training {d} {k} s{s}"); return 1
     rc = policies(d, s, H)
     if rc: step(f"FAILED policies {d} s{s} (see {HP.LOGS})"); return rc
-    if need_harm: harm(d, s, H)
-    utility(d, s, H); intervals(d, s, H); stats(d, s, H)
-    if d in ("ECL", "Traffic"):
-        for f in (f"{HP.POLICY}/{d}_H{H}_s{s}.npz",):
-            if os.path.exists(f"{HP.DIAG}/stats_{d}_s{s}.json") and os.path.exists(f): os.remove(f)
-    step(f"done {d} s{s}"); return 0
+    rcs = ([harm(d, s, H)] if need_harm else []) + [utility(d, s, H), intervals(d, s, H), stats(d, s, H)]; rc = int(any(rcs))
+    stream = f"{HP.POLICY}/{d}_H{H}_s{s}.npz"
+    if rc == 0 and d in ("ECL", "Traffic") and os.path.exists(stream): os.remove(stream)
+    step(f"done {d} s{s}" if rc == 0 else f"FAILED {d} s{s} (see {HP.LOGS})"); return rc
 
 
 def _setup_if_needed():
@@ -127,17 +124,14 @@ def run_grid(datasets, H=24, jobs=None, harm_all=False):
         base = {d: [gpu.submit(baselines.run, d, H, s) for s in seeds_of(d)] for d in datasets}
         work = []
         for d in datasets:
-            for b in base[d]: b.result()
+            for b in base[d]:
+                if not b.result(): step(f"PROCEED predictions missing for {d} H{H}: H2 is skipped for that seed")
             work += [pool.submit(evaluate, d, s, H, harm_all) for s in seeds_of(d)]
         rcs = [f.result() for f in work]
     step(("DONE" if not any(rcs) else f"DONE with {sum(1 for r in rcs if r)} failed runs (see above)") + f" -> {HP.DIAG}")
 
 
 def seeds_of(d): return [1] if d == "ETTh1" else SEEDS
-
-
-def phase3(jobs=None):
-    _setup_if_needed(); run_grid(PHASE3, 24, jobs)
 
 
 ALL = ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather", "ECL", "Traffic"]
@@ -201,8 +195,8 @@ def robust(jobs=None):
 def labels(jobs=None):
     import glob, re
     jobs = jobs or 3
-    srcs = [(HP.OUT, None)] + [(os.path.join(ROOT, "outputs", "phase4", v), None) for v in ("titans_H48", "titans_H96")] \
-         + [(os.path.join(ROOT, "outputs", "robust", bb), None) for bb in ("patchtst", "itransformer")]
+    srcs = [HP.OUT] + [os.path.join(ROOT, "outputs", "phase4", v) for v in ("titans_H48", "titans_H96")] \
+         + [os.path.join(ROOT, "outputs", "robust", bb) for bb in ("patchtst", "itransformer")]
     def one(out, d, s, H):
         res = os.path.join(out, "results", f"e5v2_{d}_s{s}.json")
         if os.path.exists(res): return 0
@@ -219,7 +213,7 @@ def labels(jobs=None):
             one(HP.OUT, d, 1, 24)
             if made and os.path.exists(npz): os.remove(npz)
     work = []
-    for out, _ in srcs:
+    for out in srcs:
         for f in sorted(glob.glob(os.path.join(out, "policies", "*_H*_s*.npz"))):
             m = re.match(r"(.+)_H(\d+)_s(\d+)\.npz$", os.path.basename(f))
             if m: work.append((out, m.group(1), int(m.group(3)), int(m.group(2))))
@@ -427,7 +421,7 @@ def cli(argv):
     elif c == "train":
         _report(f"train {a.data} s{a.seed} {a.kind}", [f"{HP.CKPT}/{a.data}_H{a.H}_{a.kind}_linear_s{a.seed}.pt"]); sys.exit(train(a.data, a.seed, a.kind, a.H))
     elif c == "proceed":
-        from hgm import baselines; baselines.run(a.data, a.H, a.seed)
+        from hgm import baselines; sys.exit(0 if baselines.run(a.data, a.H, a.seed) else 1)
     elif c == "policies": sys.exit(policies(a.data, a.seed, a.H))
     elif c == "harm": sys.exit(harm(a.data, a.seed, a.H))
     elif c == "utility": sys.exit(utility(a.data, a.seed, a.H))
@@ -440,7 +434,7 @@ def cli(argv):
     elif c == "delayed": sh(["-m", "hgm.experiments.delayed_feedback"])
     elif c == "tcpd": sh(["-m", "hgm.experiments.tcpd"]); sh(["-m", "hgm.experiments.tcpd", "--all"])
     elif c == "summary": sh(["-m", "hgm.analysis.summarize"])
-    elif c == "figures": sh(["-m", "hgm.analysis.figures"]); sh(["-m", "hgm.analysis.fig_framework"])
+    elif c == "figures": sh(["-m", "hgm.analysis.figures"])
     elif c == "tables": sh(["-m", "hgm.analysis.tables"])
     elif c == "sensitivity": sensitivity()
     elif c == "robust": robust(a.jobs)
@@ -451,7 +445,6 @@ def cli(argv):
     elif c == "e5": e5(a.jobs)
     elif c == "e6": e6(a.jobs)
     elif c == "longblocks": longblocks(a.jobs)
-    elif c == "phase3": phase3(a.jobs)
     elif c == "main": run_grid(ALL, 24, a.jobs, harm_all=True)
     elif c == "generality": phase4(a.jobs)
     elif c == "robustness": robust(a.jobs)

@@ -1,7 +1,8 @@
 import sys, os, json, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from hgm.data import load
-from hgm.online import run, Zero
+from hgm.online import run
+from hgm.models.controllers import Zero
 from hgm.models.forecaster import BenchMem
 from hgm.paths import CKPT
 torch.set_num_threads(8)

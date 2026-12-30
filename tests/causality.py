@@ -40,12 +40,11 @@ def main():
         ctrl = check("Bayesian gate, pre-correction (control)", lambda a, b: gates_pair_precorrection(a, b, H, warm), H, warm, n, 400)
         B = 1
         Y = {k: RNG.normal(size=(n, B, H)) for k in ("P", "X")}; tgt = RNG.normal(size=(n, B, H))
-        for kind, par in (("hedge", 0.1), ("switch", 168)):
-            _, w0 = gate(Y, tgt, H, ["P", "X"], kind, par, nval=warm); bad = 0
-            for i in RNG.integers(warm, n, 50):
-                t2 = tgt.copy(); t2[i - H + 1:] = RNG.normal(size=t2[i - H + 1:].shape)
-                _, w1 = gate(Y, t2, H, ["P", "X"], kind, par, nval=warm); bad += int(not np.isclose(w0[i], w1[i]).all())
-            print(f"  {kind + ' gate':38} H={H:3}: {'CAUSAL' if bad == 0 else f'LOOK-AHEAD at {bad}/50 decisions'}"); fails += bad > 0
+        _, w0 = gate(Y, tgt, H, ["P", "X"], 0.1, nval=warm); bad = 0
+        for i in RNG.integers(warm, n, 50):
+            t2 = tgt.copy(); t2[i - H + 1:] = RNG.normal(size=t2[i - H + 1:].shape)
+            _, w1 = gate(Y, t2, H, ["P", "X"], 0.1, nval=warm); bad += int(not np.isclose(w0[i], w1[i]).all())
+        print(f"  {'hedge gate':38} H={H:3}: {'CAUSAL' if bad == 0 else f'LOOK-AHEAD at {bad}/50 decisions'}"); fails += bad > 0
         fails += check("disagreement-aware gate (m-hat)", lambda a, b: {"m": ewma_revealed((a - b)[:, None], H)[:, 0]}, H, warm, n) > 0
         bad = 0
         for _ in range(50):

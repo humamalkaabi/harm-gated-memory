@@ -1,5 +1,7 @@
 from hgm import paths as HP
-import sys, json, numpy as np, torch
+import json, os, sys
+import numpy as np, torch
+from scipy.stats import rankdata
 from river import drift
 from river.drift import binary as bdrift
 from hgm.data import load
@@ -13,9 +15,7 @@ RNG = np.random.default_rng(0)
 def auc(p, n):
     p, n = p[~np.isnan(p)], n[~np.isnan(n)]
     if len(p) == 0 or len(n) == 0: return np.nan
-    allv = np.r_[p, n]; r = allv.argsort().argsort() + 1.0
-    from scipy.stats import rankdata
-    r = rankdata(allv)
+    r = rankdata(np.r_[p, n])
     return (r[:len(p)].sum() - len(p) * (len(p) + 1) / 2) / (len(p) * len(n))
 
 
@@ -51,7 +51,6 @@ def label_variants(data, seed, H, S, R, dX, B, nt, n_boot=500):
                 if k != "risk":
                     dv = np.array([x["risk"] - x[k] for x in boots]); res["risk_minus_" + k] = [round(float(base["risk"] - base[k]), 3), round(float(np.nanpercentile(dv, 2.5)), 3)]
             out["variants"][f"q{int(q*100)}_{negdef}"] = res
-    from scipy.stats import rankdata
     rk = {k: np.apply_along_axis(rankdata, 0, np.nan_to_num(S[k], nan=-np.inf)) for k in keys}; rR = np.apply_along_axis(rankdata, 0, R)
     def rho(idx):
         o = {}
@@ -97,7 +96,6 @@ def target_memory(z, tr, n, H, L=336, d=32, theta=0.1, alpha=1e-3, seed=0):
 
 
 def review_v3(data, seed, H, z, tr, A, L, lval, s, ts, D, W, S, R, dX, B, nt):
-    import os
     n = A.shape[0]; zt = torch.tensor(z.T)
     m = BenchMem(L=336, H=H); m.load_state_dict(torch.load(f"{HP.CKPT}/{data}_H{H}_mem_linear_s{seed}.pt")); m.eval()
     _, mom = run_mem_full(m, zt, tr, tr + n)
@@ -120,7 +118,6 @@ def review_v3(data, seed, H, z, tr, A, L, lval, s, ts, D, W, S, R, dX, B, nt):
         ons[:, b] = pos[:, b] & ~np.r_[False, pos[:-1, b]]
     ok = [b for b in range(B) if pos[:, b].sum() >= 5 and neg[:, b].sum() >= 5]
     keys = list(S)
-    from scipy.stats import rankdata
     U = {k: np.apply_along_axis(lambda x: rankdata(np.nan_to_num(x, nan=-np.inf)) / len(x), 0, S[k]) for k in keys}
     def score(idx):
         o = {k: np.nanmean([auc(S[k][idx, b][pos[idx, b]], S[k][idx, b][neg[idx, b]]) for b in ok]) for k in keys}
@@ -177,7 +174,6 @@ def main(data, seed, H=24, gate_dir=HP.POLICY):
     for i in range(n):
         x = np.nan_to_num((rev[i] - mu_v) / sd_v); c = np.maximum(0, c + x - 0.5); C[i] = c
     alarms = {}
-    import os
     variants_only = bool(os.environ.get("HGM_LABEL_VARIANTS"))
     makers = {"ph": (lambda: drift.PageHinkley(), False), "adwin": (lambda: drift.ADWIN(), False),
               "kswin": (lambda: drift.KSWIN(seed=0), False), "ddm": (lambda: bdrift.DDM(), True), "hddm": (lambda: bdrift.HDDMA(), True)}
@@ -230,7 +226,6 @@ def main(data, seed, H=24, gate_dir=HP.POLICY):
         out["auroc"][k] = [round(base[k], 3), round(float(np.nanpercentile(bv, 2.5)), 3), round(float(np.nanpercentile(bv, 97.5)), 3)]
         if k != "risk":
             out["diff_vs_risk"][k] = [round(base["risk"] - base[k], 3), round(float(np.nanpercentile(dv, 2.5)), 3)]
-    import os
     if os.environ.get("SAVE_SERIES"):
         np.savez_compressed(f"{HP.DIAG}/e5series_{data}_s{seed}.npz", ts=ts, R=R, dX=dX, pos=pos, neg=neg, s=s, L=L, lval=lval,
                             **{"S_" + k: v for k, v in S.items()}, tr=tr, va=va, H=H, d=d)

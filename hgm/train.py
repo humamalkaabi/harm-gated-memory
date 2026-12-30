@@ -8,7 +8,7 @@ import copy
 ap = argparse.ArgumentParser()
 ap.add_argument("--data"); ap.add_argument("--H", type=int); ap.add_argument("--seed", type=int)
 ap.add_argument("--kind", default="mem"); ap.add_argument("--mem", default="linear")
-ap.add_argument("--L", type=int, default=336); ap.add_argument("--iters", type=int, default=300)
+ap.add_argument("--L", type=int, default=336); ap.add_argument("--iters", type=int, default=200)
 ap.add_argument("--B", type=int, default=64); ap.add_argument("--assoc", default="auto"); ap.add_argument("--read_drop", type=float, default=0.0); ap.add_argument("--tag", default=""); ap.add_argument("--head", default="mlp"); ap.add_argument("--steps", type=int, default=192); ap.add_argument("--rex", type=float, default=0.0)
 a = ap.parse_args()
 torch.set_num_threads(1)

@@ -2,7 +2,6 @@ from hgm import paths as HP
 import sys, os, numpy as np
 from scipy.stats import t as student
 from hgm.data import load
-torch_free = True
 A_ALPHA = 0.1
 
 

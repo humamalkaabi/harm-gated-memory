@@ -48,7 +48,7 @@ def h6(data, seed, gate_dir):
         def cands():
             for k, w in wX.items():
                 w32 = w.astype(np.float32)[..., None]; yield k, (1 - w32) * Y["P"] + w32 * Y[X]
-            yield "hedge", gate(Y, tgt, H, ["P", X], "hedge", 0.1, nval=warm)[0].astype(np.float32)
+            yield "hedge", gate(Y, tgt, H, ["P", X], 0.1, nval=warm)[0].astype(np.float32)
         for k, pr in cands():
             lg = ((pr - tgt) ** 2).mean((1, 2))[sc]
             imp = lambda r: (la[r].mean() - lg[r].mean()) / la[r].mean()

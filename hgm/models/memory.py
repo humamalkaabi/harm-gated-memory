@@ -75,10 +75,6 @@ class MemForecaster(nn.Module):
             r = r * rho[:, None]
         return self.head(torch.cat([r, h, win, fut_u], -1))
 
-    def surprise(self, ctx_tok, M):
-        h, q, k, v, _ = self.features(ctx_tok)
-        return self.assoc_grad(M, k, v)[1]
-
     def step(self, ctx_tok, win, fut_u, M, S, g, fs=None, feats=None, rho=None):
         h, q, k, v, gt = feats if feats is not None else self.features(ctx_tok)
         yhat = self.predict(M, q, h, win, fut_u, rho)
@@ -115,11 +111,3 @@ class MemForecaster(nn.Module):
         Mn = Mi + gb * (wr - fo)
         info = dict(s=s, w=(gb * wr).flatten(1).norm(dim=1), f=(gb * fo).flatten(1).norm(dim=1))
         return [Mn], S, info
-
-
-def make_views(z, t, L, P, H, n_u):
-    ctx = z[:, t - P + 1:t + 1].flatten(1)
-    win = z[:, t - L + 1:t + 1].flatten(1)
-    fut = z[:, t + 1:t + 1 + H, :n_u].flatten(1)
-    y = z[:, t + 1:t + 1 + H, n_u]
-    return ctx, win, fut, y

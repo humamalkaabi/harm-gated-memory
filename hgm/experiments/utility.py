@@ -3,7 +3,7 @@ import sys, numpy as np
 from scipy.stats import norm, spearmanr
 from hgm.data import load
 from hgm.policies.gates import gate
-from hgm.monitors.labels import auroc
+from hgm.monitors.auroc import auroc
 
 
 def streams(data, H=24, seed=1, gate_dir=None):
@@ -75,11 +75,11 @@ def main(data="ETTh1", H=24, seed=1, gate_dir=None, others=("A", "B", "C")):
             g = gates_pair(Ls["P"][:, b], Ls[X][:, b], H, warm)
             for k in wX: wX[k][:, b] = g[k]
         res[f"avg(P,{X})"] = mse(0.5 * (Y["P"] + Y[X]))
-        o, _ = gate(Y, tgt, H, ["P", X], "hedge", 0.1, nval=warm); res[f"hedge(P,{X})"] = mse(o)
+        o, _ = gate(Y, tgt, H, ["P", X], 0.1, nval=warm); res[f"hedge(P,{X})"] = mse(o)
         for k, w in wX.items():
             pred = (1 - w[..., None]) * Y["P"] + w[..., None] * Y[X]; res[f"{k}(P,{X})"] = mse(pred)
             res[f"{k}(P,{X})_share"] = float(w[sc].mean())
-    o, _ = gate(Y, tgt, H, ["P", "A", "B", "C"], "hedge", 0.1, nval=warm); res["hedge(all)"] = mse(o)
+    o, _ = gate(Y, tgt, H, ["P", "A", "B", "C"], 0.1, nval=warm); res["hedge(all)"] = mse(o)
     res["avg(P,A,B)"] = mse((Y["P"] + Y["A"] + Y["B"]) / 3)
     for k, v in res.items():
         if k.endswith("_share"): continue
