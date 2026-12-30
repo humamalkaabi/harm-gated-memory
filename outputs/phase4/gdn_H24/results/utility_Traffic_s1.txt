@@ -2,7 +2,7 @@
 Traffic H24 s1  reference PROCEED MSE 0.3639
   standalone A: +4.55%
   standalone B: +3.88%
-  standalone C: +4.31%
+  standalone C: +4.30%
   predictability P vs A, W= 24: Spearman -0.016  sign-AUROC 0.485  (future share X better 0.31)
   predictability P vs A, W=168: Spearman +0.005  sign-AUROC 0.502  (future share X better 0.21)
   predictability P vs B, W= 24: Spearman +0.000  sign-AUROC 0.494  (future share X better 0.32)
@@ -16,13 +16,13 @@ Traffic H24 s1  reference PROCEED MSE 0.3639
   lcb(P,A)           +0.17%   (deployed share of X 0.04)
   avg(P,B)           +0.08%   (deployed share of X nan)
   hedge(P,B)         -0.07%   (deployed share of X nan)
-  bayes_sw(P,B)      +0.24%   (deployed share of X 0.07)
-  bayes_mix(P,B)     +0.20%   (deployed share of X 0.31)
+  bayes_sw(P,B)      +0.25%   (deployed share of X 0.07)
+  bayes_mix(P,B)     +0.21%   (deployed share of X 0.30)
   lcb(P,B)           +0.09%   (deployed share of X 0.06)
   avg(P,C)           +0.11%   (deployed share of X nan)
   hedge(P,C)         -0.03%   (deployed share of X nan)
   bayes_sw(P,C)      +0.28%   (deployed share of X 0.07)
   bayes_mix(P,C)     +0.18%   (deployed share of X 0.32)
   lcb(P,C)           +0.10%   (deployed share of X 0.07)
-  hedge(all)         -0.04%   (deployed share of X nan)
+  hedge(all)         -0.05%   (deployed share of X nan)
   avg(P,A,B)         +1.09%   (deployed share of X nan)

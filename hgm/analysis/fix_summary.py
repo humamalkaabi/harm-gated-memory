@@ -2,6 +2,11 @@ from hgm import paths as HP
 import glob, json, os, re, numpy as np
 from scipy.stats import binomtest
 
+def same_proceed(f):
+    """The run with the PROCEED seed used before the correction, so that old and new differ by the correction alone."""
+    g = os.path.join(os.path.dirname(f), "proceed_seed2023", os.path.basename(f)); return g if os.path.exists(g) else f
+
+
 ROOT = os.path.dirname(HP.DIAG.rstrip("/")); lines = []
 def p(*a): lines.append(" ".join(str(x) for x in a))
 VARIANTS = [("titans_H24", HP.DIAG)] + [(v, os.path.join(ROOT, "phase4", v, "results")) for v in ("gdn_H24", "ttt_H24", "titans_H48", "titans_H96")]
@@ -21,14 +26,14 @@ for name, R in VARIANTS:
     for f in glob.glob(f"{R}/stats_*_s*.json"):
         f0 = os.path.join(pre_dir, os.path.basename(f))
         if os.path.exists(f0) and "H6" in json.load(open(f)) and "H6" in json.load(open(f0)):
-            a, b = json.load(open(f0))["H6"]["gates"], json.load(open(f))["H6"]["gates"]
+            a, b = json.load(open(f0))["H6"]["gates"], json.load(open(same_proceed(f)))["H6"]["gates"]
             diffs += [abs(a[k]["improvement_pct"] - b[k]["improvement_pct"]) for k in a if k in b]
-    if diffs: p(f"  {name:11} largest change of any gate's improvement: {max(diffs):.3f} percentage points (median {np.median(diffs):.4f})")
+    if diffs: p(f"  {name:11} largest change of any gate's improvement by the correction, PROCEED unchanged: {max(diffs):.3f} percentage points (median {np.median(diffs):.4f})")
     big = []
     for f in glob.glob(f"{R}/stats_*_s*.json"):
         f0 = os.path.join(pre_dir, os.path.basename(f))
         if os.path.exists(f0) and "H6" in json.load(open(f)) and "H6" in json.load(open(f0)):
-            a_, b_ = json.load(open(f0))["H6"]["gates"], json.load(open(f))["H6"]["gates"]
+            a_, b_ = json.load(open(f0))["H6"]["gates"], json.load(open(same_proceed(f)))["H6"]["gates"]
             big += [(abs(a_[k]["improvement_pct"] - b_[k]["improvement_pct"]), os.path.basename(f)[6:-5], k,
                      a_[k]["improvement_pct"], b_[k]["improvement_pct"]) for k in a_ if k in b_]
     for x in sorted(big, reverse=True)[:3]:

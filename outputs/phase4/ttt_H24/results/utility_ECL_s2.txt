@@ -1,28 +1,28 @@
 
-ECL H24 s2  reference PROCEED MSE 4.1615
-  standalone A: +30.84%
-  standalone B: +31.25%
-  standalone C: +11.13%
-  predictability P vs A, W= 24: Spearman +0.226  sign-AUROC 0.546  (future share X better 0.22)
-  predictability P vs A, W=168: Spearman +0.302  sign-AUROC 0.539  (future share X better 0.11)
-  predictability P vs B, W= 24: Spearman +0.228  sign-AUROC 0.545  (future share X better 0.21)
-  predictability P vs B, W=168: Spearman +0.308  sign-AUROC 0.539  (future share X better 0.11)
-  predictability P vs C, W= 24: Spearman +0.078  sign-AUROC 0.535  (future share X better 0.50)
-  predictability P vs C, W=168: Spearman +0.171  sign-AUROC 0.588  (future share X better 0.53)
-  avg(P,A)           +6.18%   (deployed share of X nan)
+ECL H24 s2  reference PROCEED MSE 4.1877
+  standalone A: +30.02%
+  standalone B: +30.43%
+  standalone C: +10.43%
+  predictability P vs A, W= 24: Spearman +0.221  sign-AUROC 0.548  (future share X better 0.23)
+  predictability P vs A, W=168: Spearman +0.294  sign-AUROC 0.541  (future share X better 0.12)
+  predictability P vs B, W= 24: Spearman +0.223  sign-AUROC 0.547  (future share X better 0.22)
+  predictability P vs B, W=168: Spearman +0.299  sign-AUROC 0.543  (future share X better 0.12)
+  predictability P vs C, W= 24: Spearman +0.071  sign-AUROC 0.532  (future share X better 0.52)
+  predictability P vs C, W=168: Spearman +0.157  sign-AUROC 0.582  (future share X better 0.56)
+  avg(P,A)           +5.25%   (deployed share of X nan)
   hedge(P,A)         -0.01%   (deployed share of X nan)
-  bayes_sw(P,A)      +1.14%   (deployed share of X 0.03)
-  bayes_mix(P,A)     +1.36%   (deployed share of X 0.15)
-  lcb(P,A)           -0.01%   (deployed share of X 0.03)
-  avg(P,B)           +6.30%   (deployed share of X nan)
+  bayes_sw(P,A)      +2.48%   (deployed share of X 0.03)
+  bayes_mix(P,A)     +2.70%   (deployed share of X 0.16)
+  lcb(P,A)           -0.02%   (deployed share of X 0.03)
+  avg(P,B)           +5.36%   (deployed share of X nan)
   hedge(P,B)         -0.01%   (deployed share of X nan)
-  bayes_sw(P,B)      +1.16%   (deployed share of X 0.03)
-  bayes_mix(P,B)     +1.34%   (deployed share of X 0.15)
-  lcb(P,B)           -0.01%   (deployed share of X 0.03)
-  avg(P,C)           +0.58%   (deployed share of X nan)
-  hedge(P,C)         -0.44%   (deployed share of X nan)
-  bayes_sw(P,C)      +0.67%   (deployed share of X 0.27)
-  bayes_mix(P,C)     +0.63%   (deployed share of X 0.52)
-  lcb(P,C)           -0.15%   (deployed share of X 0.32)
-  hedge(all)         -0.44%   (deployed share of X nan)
-  avg(P,A,B)         +12.40%   (deployed share of X nan)
+  bayes_sw(P,B)      +2.56%   (deployed share of X 0.03)
+  bayes_mix(P,B)     +2.67%   (deployed share of X 0.16)
+  lcb(P,B)           -0.02%   (deployed share of X 0.03)
+  avg(P,C)           +0.18%   (deployed share of X nan)
+  hedge(P,C)         -0.47%   (deployed share of X nan)
+  bayes_sw(P,C)      +0.98%   (deployed share of X 0.29)
+  bayes_mix(P,C)     +0.87%   (deployed share of X 0.55)
+  lcb(P,C)           -0.19%   (deployed share of X 0.35)
+  hedge(all)         -0.47%   (deployed share of X nan)
+  avg(P,A,B)         +11.38%   (deployed share of X nan)

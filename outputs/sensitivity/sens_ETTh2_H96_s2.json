@@ -299,19 +299,19 @@
  },
  "gate_bound": {
   "A": {
-   "realised_oracle_vs_avg_pct": 4.474,
-   "realised_oracle_vs_best_static_pct": 1.719,
-   "r2_of_m": 0.1981
+   "realised_oracle_vs_avg_pct": 3.292,
+   "realised_oracle_vs_best_static_pct": -0.071,
+   "r2_of_m": 0.4647
   },
   "B": {
-   "realised_oracle_vs_avg_pct": 7.183,
-   "realised_oracle_vs_best_static_pct": 0.656,
-   "r2_of_m": 0.5409
+   "realised_oracle_vs_avg_pct": 0.419,
+   "realised_oracle_vs_best_static_pct": 0.271,
+   "r2_of_m": 0.0615
   },
   "C": {
-   "realised_oracle_vs_avg_pct": 6.443,
-   "realised_oracle_vs_best_static_pct": -0.085,
-   "r2_of_m": 0.7068
+   "realised_oracle_vs_avg_pct": 0.795,
+   "realised_oracle_vs_best_static_pct": -0.178,
+   "r2_of_m": 0.1338
   }
  }
 }

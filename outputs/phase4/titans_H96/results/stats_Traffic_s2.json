@@ -5,143 +5,143 @@
  "H6": {
   "pred": {
    "P-A W24": {
-    "auroc": 0.5180000066757202,
+    "auroc": 0.535,
     "auroc_ci90": [
-     0.507,
-     0.528
+     0.522,
+     0.547
     ],
-    "rho": 0.037,
+    "rho": 0.068,
     "rho_ci90": [
-     0.011,
-     0.057
+     0.039,
+     0.093
     ],
     "tost": true
    },
    "P-A W168": {
-    "auroc": 0.531000018119812,
+    "auroc": 0.524,
     "auroc_ci90": [
-     0.511,
-     0.549
+     0.505,
+     0.542
     ],
-    "rho": 0.067,
+    "rho": 0.048,
     "rho_ci90": [
-     0.024,
-     0.106
+     0.013,
+     0.081
     ],
-    "tost": false
+    "tost": true
    },
    "P-B W24": {
-    "auroc": 0.5199999809265137,
+    "auroc": 0.535,
     "auroc_ci90": [
-     0.509,
-     0.529
+     0.524,
+     0.544
     ],
-    "rho": 0.038,
+    "rho": 0.065,
     "rho_ci90": [
-     0.012,
-     0.06
+     0.043,
+     0.084
     ],
     "tost": true
    },
    "P-B W168": {
-    "auroc": 0.5270000100135803,
+    "auroc": 0.511,
     "auroc_ci90": [
-     0.508,
-     0.545
+     0.494,
+     0.526
     ],
-    "rho": 0.054,
+    "rho": 0.025,
     "rho_ci90": [
-     0.015,
-     0.091
+     -0.008,
+     0.054
     ],
     "tost": true
    },
    "P-C W24": {
-    "auroc": 0.5339999794960022,
+    "auroc": 0.547,
     "auroc_ci90": [
-     0.516,
-     0.55
+     0.525,
+     0.568
     ],
-    "rho": 0.07,
+    "rho": 0.09,
     "rho_ci90": [
-     0.031,
-     0.106
+     0.042,
+     0.135
     ],
     "tost": false
    },
    "P-C W168": {
-    "auroc": 0.5040000081062317,
+    "auroc": 0.482,
     "auroc_ci90": [
-     0.48,
-     0.527
+     0.456,
+     0.507
     ],
-    "rho": 0.008,
+    "rho": -0.055,
     "rho_ci90": [
-     -0.04,
-     0.054
+     -0.112,
+     0.0
     ],
-    "tost": true
+    "tost": false
    }
   },
   "gates": {
    "bayes_sw(P,A)": {
-    "improvement_pct": 0.1599999964237213,
-    "upper95_pct": 0.36,
+    "improvement_pct": -0.04,
+    "upper95_pct": 0.05,
     "supported": true
    },
    "bayes_mix(P,A)": {
-    "improvement_pct": 0.20000000298023224,
-    "upper95_pct": 0.37,
+    "improvement_pct": 0.03,
+    "upper95_pct": 0.09,
     "supported": true
    },
    "lcb(P,A)": {
-    "improvement_pct": 0.09000000357627869,
-    "upper95_pct": 0.29,
+    "improvement_pct": -0.08,
+    "upper95_pct": 0.01,
     "supported": true
    },
    "hedge(P,A)": {
-    "improvement_pct": 0.23000000417232513,
-    "upper95_pct": 0.4,
-    "supported": true
-   },
-   "bayes_sw(P,B)": {
-    "improvement_pct": -0.07999999821186066,
+    "improvement_pct": 0.04,
     "upper95_pct": 0.11,
     "supported": true
    },
+   "bayes_sw(P,B)": {
+    "improvement_pct": -0.23,
+    "upper95_pct": -0.14,
+    "supported": true
+   },
    "bayes_mix(P,B)": {
-    "improvement_pct": 0.03999999910593033,
-    "upper95_pct": 0.19,
+    "improvement_pct": -0.04,
+    "upper95_pct": 0.01,
     "supported": true
    },
    "lcb(P,B)": {
-    "improvement_pct": -0.10999999940395355,
-    "upper95_pct": 0.08,
+    "improvement_pct": -0.24,
+    "upper95_pct": -0.16,
     "supported": true
    },
    "hedge(P,B)": {
-    "improvement_pct": 0.019999999552965164,
-    "upper95_pct": 0.19,
+    "improvement_pct": -0.05,
+    "upper95_pct": 0.01,
     "supported": true
    },
    "bayes_sw(P,C)": {
-    "improvement_pct": -0.20000000298023224,
-    "upper95_pct": 0.1,
+    "improvement_pct": -0.46,
+    "upper95_pct": -0.28,
     "supported": true
    },
    "bayes_mix(P,C)": {
-    "improvement_pct": -0.07999999821186066,
-    "upper95_pct": 0.12,
+    "improvement_pct": -0.25,
+    "upper95_pct": -0.13,
     "supported": true
    },
    "lcb(P,C)": {
-    "improvement_pct": -0.30000001192092896,
-    "upper95_pct": -0.03,
+    "improvement_pct": -0.51,
+    "upper95_pct": -0.35,
     "supported": true
    },
    "hedge(P,C)": {
-    "improvement_pct": -0.10999999940395355,
-    "upper95_pct": 0.14,
+    "improvement_pct": -0.17,
+    "upper95_pct": -0.08,
     "supported": true
    }
   }

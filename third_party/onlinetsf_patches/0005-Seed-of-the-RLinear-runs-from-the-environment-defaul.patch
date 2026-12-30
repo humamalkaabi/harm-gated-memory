@@ -1,0 +1,26 @@
+From cca36ae0767ff0804a1d4b8eeff4c796b7cf0b15 Mon Sep 17 00:00:00 2001
+From: Humam Alkaabi <humamalkaabi@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 09:06:19 +0000
+Subject: [PATCH] Seed of the RLinear runs from the environment (default 2023,
+ as before)
+
+---
+ run.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/run.py b/run.py
+index aec6cbb..a510ff7 100644
+--- a/run.py
++++ b/run.py
+@@ -366,7 +366,7 @@ if __name__ == '__main__':
+             if args.model in ['PatchTST', 'iTransformer']:
+                 fix_seed = 2021 + ii
+             else:
+-                fix_seed = 2023 + ii
++                fix_seed = int(os.environ.get('PROCEED_SEED', 2023)) + ii
+         else:
+             fix_seed = 2023 + ii if args.model == 'iTransformer' else 2021 + ii
+         setup_seed(fix_seed)
+-- 
+2.43.0
+

@@ -3,7 +3,7 @@ from hgm import paths as HP
 
 OUT = os.path.join(HP.ROOT, "outputs"); TAB = HP.TABLES
 DATA = ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather", "ECL", "Traffic"]
-MAIN = [os.path.join(OUT, "results"), os.path.join(OUT, "results_main_extra")]
+MAIN = [os.path.join(OUT, "results")]
 
 
 def files(prefix, dirs=MAIN):
@@ -51,10 +51,10 @@ def h23():
     S = [json.load(open(f)) for f in files("stats_").values()]
     U = files("utility_", MAIN)
     L = [r"\begin{table}[t]", r"\centering",
-         r"\caption{H2 and H3 on the main runs (Titans memory, $H=24$). Predictability: comparisons (three policies $\times$ two windows $\times$ seeds) whose sign-AUROC and correlation are both equivalent to chance by TOST, and the largest sign-AUROC. Best gate: improvement in MSE of the best gate over the best static choice in hindsight, in percentage points of the MSE of PROCEED (positive favours the gate), median over seeds. H3: median gain in coverage during harm of risk-scaled ACI over ACI, median Winkler ratio, and the seeds that meet the pre-specified coverage rule and width rule.}",
+         r"\caption{H2 and H3 on the main runs (Titans memory, $H=24$). Predictability: comparisons (three policies $\times$ two windows $\times$ seeds) whose sign-AUROC and correlation are both equivalent to chance by TOST, and the largest sign-AUROC. Best gate: improvement in MSE of the best gate over the best static choice in hindsight, in percentage points of the MSE of PROCEED (positive favours the gate), median over seeds. H3: median gain in coverage during harm of risk-scaled ACI over ACI, median Winkler ratio, and the seeds that meet the pre-specified coverage rule and Winkler rule.}",
          r"\label{tab:h23}", r"\small", r"\setlength{\tabcolsep}{4pt}", r"\resizebox{\textwidth}{!}{\begin{tabular}{lcrrrrcc}", r"\toprule",
          r" & \multicolumn{3}{c}{H2} & \multicolumn{4}{c}{H3} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-8}",
-         r"Dataset & TOST & Max AUROC & Best gate (pp) & Cov.\ gain & Winkler & Cov.\ rule & Width rule \\", r"\midrule"]
+         r"Dataset & TOST & Max AUROC & Best gate (pp) & Cov.\ gain & Winkler & Cov.\ rule & Winkler rule \\", r"\midrule"]
     T = [0, 0, 0, 0, 0]
     for d in DATA:
         X = [x for x in S if x["data"] == d]; n = len(X)

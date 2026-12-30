@@ -165,23 +165,23 @@
    "novelty": 19
   },
   "n_onsets": [
+   3508,
+   3511,
+   54,
+   139,
    49,
    54,
-   8016,
-   46,
-   73,
-   3511,
-   132,
-   135,
-   74,
-   56,
-   3508,
    3467,
-   72,
-   139,
+   46,
    50,
+   132,
    8018,
-   54,
+   56,
+   72,
+   74,
+   73,
+   135,
+   8016,
    54,
    8013
   ]
@@ -189,19 +189,19 @@
  "h2": {
   "pairs": 57,
   "runs": 19,
-  "rho_median": -0.182,
+  "rho_median": -0.162,
   "rho_range": [
    -0.418,
-   0.318
+   0.287
   ],
-  "rho_nonpositive": 46,
-  "trigger_minus_best_median_pp": 3.36,
-  "trigger_worse_than_P": 41,
-  "vgate_minus_best_median_pp": 0.57,
+  "rho_nonpositive": 48,
+  "trigger_minus_best_median_pp": 2.96,
+  "trigger_worse_than_P": 36,
+  "vgate_minus_best_median_pp": 0.39,
   "vgate_beats_best_by_gt_0.5pp": 2,
-  "vgate_best_gain_pp": 0.73,
-  "deployable_minus_best_median_pp": 0.03,
-  "deployable_max_loss_pp": 35.78
+  "vgate_best_gain_pp": 0.6,
+  "deployable_minus_best_median_pp": 0.0,
+  "deployable_max_loss_pp": 19.22
  },
  "h3": {
   "runs": 19,

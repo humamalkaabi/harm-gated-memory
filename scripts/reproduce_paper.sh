@@ -19,10 +19,12 @@ run hgm.analysis.e6_summary
 run hgm.analysis.same_model_summary
 run hgm.analysis.fig_results
 run hgm.analysis.fig_teaser
-if [ -f outputs/policies/ETTh2_H24_s1.npz ]; then
+run hgm.analysis.tab_decisions
+if [ -f data/raw/ETTh2.csv ]; then
   run hgm.analysis.figures
+  [ -f outputs/policies/ETTh2_H24_s1.npz ] || echo "skipped Figure S3: it needs a forecast stream, run  python main.py policies --data ETTh2 --seed 1  first" | tee -a "$REP"
 else
-  echo "skipped Figures S1-S4: run  python main.py policies --data ETTh2 --seed 1  first" | tee -a "$REP"
+  echo "skipped Figure 2 and Figures S1-S3: they need the ETTh2 series, run  python main.py setup  first" | tee -a "$REP"
 fi
 for f in outputs/fix_report.txt outputs/e6_report.txt outputs/same_model.txt outputs/review_summary.json; do
   [ -f "$f" ] && { echo "===== $f" >> "$REP"; cat "$f" >> "$REP"; }

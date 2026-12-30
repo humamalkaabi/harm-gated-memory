@@ -4,57 +4,57 @@
  "H": 24,
  "pairs": {
   "P_A": {
-   "spearman_risk_utility_median": -0.209,
+   "spearman_risk_utility_median": -0.173,
    "spearman_risk_utility_iqr": [
-    -0.225,
-    -0.159
+    -0.193,
+    -0.146
    ],
-   "utility_at_harm_minus_other_median": -0.00905,
-   "share_variates_utility_higher_at_harm": 0.429,
+   "utility_at_harm_minus_other_median": 0.00013,
+   "share_variates_utility_higher_at_harm": 0.571,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": -0.067,
-    "avg": -3.015,
-    "v_gate": -2.597,
-    "harm_trigger": 0.519,
-    "deployable_static": -3.015,
-    "best_static_hindsight": -3.015
+    "X": -2.501,
+    "avg": -4.455,
+    "v_gate": -4.339,
+    "harm_trigger": -2.009,
+    "deployable_static": -4.455,
+    "best_static_hindsight": -4.455
    }
   },
   "P_B": {
-   "spearman_risk_utility_median": -0.207,
+   "spearman_risk_utility_median": -0.162,
    "spearman_risk_utility_iqr": [
-    -0.228,
-    -0.102
+    -0.195,
+    -0.086
    ],
-   "utility_at_harm_minus_other_median": -0.01432,
-   "share_variates_utility_higher_at_harm": 0.429,
+   "utility_at_harm_minus_other_median": 0.00318,
+   "share_variates_utility_higher_at_harm": 0.571,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": -0.254,
-    "avg": -3.728,
-    "v_gate": -3.09,
-    "harm_trigger": 1.042,
-    "deployable_static": -3.728,
-    "best_static_hindsight": -3.728
+    "X": -2.683,
+    "avg": -5.072,
+    "v_gate": -4.777,
+    "harm_trigger": -1.499,
+    "deployable_static": -5.072,
+    "best_static_hindsight": -5.072
    }
   },
   "P_C": {
-   "spearman_risk_utility_median": -0.327,
+   "spearman_risk_utility_median": -0.326,
    "spearman_risk_utility_iqr": [
-    -0.349,
-    -0.15
+    -0.379,
+    -0.165
    ],
-   "utility_at_harm_minus_other_median": -0.10234,
+   "utility_at_harm_minus_other_median": -0.10041,
    "share_variates_utility_higher_at_harm": 0.143,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 13.882,
-    "avg": -0.469,
-    "v_gate": -0.007,
-    "harm_trigger": 13.348,
-    "deployable_static": 0.0,
-    "best_static_hindsight": -0.469
+    "X": 11.108,
+    "avg": -2.001,
+    "v_gate": -1.612,
+    "harm_trigger": 10.507,
+    "deployable_static": -2.001,
+    "best_static_hindsight": -2.001
    }
   }
  }

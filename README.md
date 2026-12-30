@@ -58,7 +58,7 @@ harm-gated-memory/
 │   ├── experiments/           one module per experiment of the paper (H1, H2, H3 and controls)
 │   └── analysis/              statistics (block bootstrap, TOST, Holm), tables and figures
 ├── tests/                     causality of every online decision rule; split boundaries
-├── scripts/                   run everything, reproduce the paper, export results
+├── scripts/                   run everything, reproduce the paper
 ├── data/                      datasets (downloaded by `python main.py setup`)
 ├── third_party/               patches applied to OnlineTSF for PROCEED
 ├── checkpoints/               pre-trained forecasters (seeds 1 to 3; H = 24, 48, 96)
@@ -101,12 +101,18 @@ python main.py reproduce      # or: bash scripts/reproduce_paper.sh
 ```
 
 The per-run results are stored in `outputs/` (results, summaries and small per-run arrays) and the pre-trained
-forecasters in `checkpoints/`. This writes every table of the paper to `outputs/tables/` and every figure to `outputs/figures/`, with a report in
-`outputs/reproduce_report.txt`.
+forecasters in `checkpoints/`. This writes the result tables of the paper to `outputs/tables/` and its figures to
+`outputs/figures/`, with a report in `outputs/reproduce_report.txt`. Figure 2 and Figures S1 and S2 also need the ETTh2 series
+(`python main.py setup`). Figure S3 needs a forecast stream, which is too large to include and takes a few minutes to
+regenerate: `python main.py policies --data ETTh2 --seed 1`. The framework diagram is not generated from results.
+PROCEED uses seeds 2023, 2024 and 2025, paired with our seeds 1, 2 and 3. The `proceed_seed2023/` folders keep the earlier H2 results
+of seeds 2 and 3, in which every seed was paired with the single PROCEED run of seed 2023; no table uses them.
 
-**All experiments from scratch** (several days on one laptop CPU; every step is resumable):
+**All experiments from scratch** (several days on one laptop CPU; every step is resumable). A step whose result exists is
+skipped, so first move the published results and forecasters aside:
 
 ```bash
+python main.py archive        # moves outputs/ and checkpoints/ to published/
 bash scripts/run_all.sh       # in the background; follow with: tail -f outputs/logs/run_all.log
 ```
 
@@ -118,15 +124,15 @@ or step by step:
 | `python main.py generality` | Gated DeltaNet, TTT-Linear, $H=48$ and 96 (Section 5.5) |
 | `python main.py robustness` | policy A on PatchTST and iTransformer (Section 5.5) |
 | `python main.py delayed` | controlled change, Proposition 3 (Section 5.1) |
-| `python main.py tcpd` | annotated change points (Section 5.1) |
-| `python main.py posthoc` | every post hoc analysis (Section 5.2 and Supplementary Material) |
+| `python main.py tcpd` | annotated change points: the 16 series of Section 5.1 and all 21 eligible series |
+| `python main.py posthoc` | every post hoc analysis (Section 5.2 and Supplementary Material); `longblocks` runs only the three-week bootstrap blocks |
 
-**A single run:**
+**A single run** (after `python main.py archive`; otherwise the published result is found and nothing is computed):
 
 ```bash
 python main.py train     --data ETTh2 --seed 1 --kind plain
 python main.py train     --data ETTh2 --seed 1 --kind mem
-python main.py proceed   --data ETTh2
+python main.py proceed   --data ETTh2 --seed 1     # our seed s uses OnlineTSF seed 2022 + s
 python main.py policies  --data ETTh2 --seed 1
 python main.py evaluate  --data ETTh2 --seed 1     # H1, H2, H3 and their decision rules
 python main.py --help                              # every command
@@ -161,4 +167,4 @@ annotated change points come from [TCPD](https://github.com/alan-turing-institut
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). Third-party code and data keep their own terms: see [`NOTICE`](NOTICE).

@@ -4,56 +4,56 @@
  "H": 24,
  "pairs": {
   "P_A": {
-   "spearman_risk_utility_median": -0.299,
+   "spearman_risk_utility_median": -0.302,
    "spearman_risk_utility_iqr": [
-    -0.392,
-    -0.199
+    -0.397,
+    -0.203
    ],
-   "utility_at_harm_minus_other_median": -0.00274,
-   "share_variates_utility_higher_at_harm": 0.425,
+   "utility_at_harm_minus_other_median": -0.0026,
+   "share_variates_utility_higher_at_harm": 0.434,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 4.705,
-    "avg": 0.514,
-    "v_gate": -0.044,
-    "harm_trigger": 2.765,
+    "X": 4.696,
+    "avg": 0.494,
+    "v_gate": -0.051,
+    "harm_trigger": 2.759,
     "deployable_static": 0.0,
     "best_static_hindsight": 0.0
    }
   },
   "P_B": {
-   "spearman_risk_utility_median": -0.259,
+   "spearman_risk_utility_median": -0.267,
    "spearman_risk_utility_iqr": [
-    -0.359,
-    -0.164
+    -0.363,
+    -0.172
    ],
-   "utility_at_harm_minus_other_median": -0.00016,
-   "share_variates_utility_higher_at_harm": 0.492,
+   "utility_at_harm_minus_other_median": 0.00016,
+   "share_variates_utility_higher_at_harm": 0.502,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 3.848,
-    "avg": 0.059,
-    "v_gate": -0.342,
-    "harm_trigger": 2.25,
-    "deployable_static": 0.059,
+    "X": 3.839,
+    "avg": 0.04,
+    "v_gate": -0.355,
+    "harm_trigger": 2.244,
+    "deployable_static": 0.04,
     "best_static_hindsight": 0.0
    }
   },
   "P_C": {
-   "spearman_risk_utility_median": -0.226,
+   "spearman_risk_utility_median": -0.232,
    "spearman_risk_utility_iqr": [
-    -0.338,
-    -0.13
+    -0.34,
+    -0.14
    ],
-   "utility_at_harm_minus_other_median": -0.00083,
-   "share_variates_utility_higher_at_harm": 0.484,
+   "utility_at_harm_minus_other_median": -0.00061,
+   "share_variates_utility_higher_at_harm": 0.48,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 4.232,
-    "avg": 0.03,
-    "v_gate": -0.419,
-    "harm_trigger": 2.568,
-    "deployable_static": 0.03,
+    "X": 4.224,
+    "avg": 0.014,
+    "v_gate": -0.437,
+    "harm_trigger": 2.562,
+    "deployable_static": 0.014,
     "best_static_hindsight": 0.0
    }
   }

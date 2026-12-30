@@ -2,7 +2,7 @@ import glob, os, re, statistics as st
 from hgm import paths as HP
 
 OUT = os.path.join(HP.ROOT, "outputs"); DATA = ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather", "ECL", "Traffic"]
-SRC = {24: [os.path.join(OUT, "results"), os.path.join(OUT, "results_main_extra")],
+SRC = {24: [os.path.join(OUT, "results")],
        48: [os.path.join(OUT, "phase4", "titans_H48", "results")], 96: [os.path.join(OUT, "phase4", "titans_H96", "results")]}
 
 

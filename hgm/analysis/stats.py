@@ -92,7 +92,7 @@ if __name__ == "__main__":
     gd = HP.POLICY
     path = f"{HP.POLICY}/{data}_H{H}_s{seed}.npz"
     res = {"data": data, "seed": seed, "H": H}
-    if os.path.exists(f"{HP.ONLINETSF}/preds/{data}_{H}_RL_Proceed.npz") and not os.environ.get("HGM_SKIP_H6"): res["H6"] = h6(data, seed, gd)
+    if os.path.exists(HP.proceed(data, H, seed)) and not os.environ.get("HGM_SKIP_H6"): res["H6"] = h6(data, seed, gd)
     res["H7"] = h7(data, seed, path)
     json.dump(res, open(f"{HP.DIAG}/stats_{data}_s{seed}.json", "w"), indent=1, default=float)
     print(json.dumps(res, indent=1, default=float))

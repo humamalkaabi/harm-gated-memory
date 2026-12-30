@@ -54,6 +54,9 @@ a_.set_xlabel("Days relative to the start of a harm week"); a_.set_ylabel("Signa
 a_.set_title(f"Signals around the start of a harm week ({len(ev)} onsets)", loc="left", fontsize=8.5); a_.legend(frameon=False, fontsize=7)
 fig.tight_layout(); fig.savefig(HP.FIGS + "/V3_event_aligned.png", dpi=220); fig.savefig(HP.FIGS + "/V3_event_aligned.pdf"); plt.close(fig)
 
+print("events", len(ev), "quadrant shares", [round((quad == q).mean(), 3) for q in range(4)])
+if not os.path.exists(HP.POLICY + "/ETTh2_H24_s1.npz"):
+    print("skipped Figure S3: it needs a forecast stream, run  python main.py policies --data ETTh2 --seed 1  first"); sys.exit()
 aR, Wd, nv, tr = dev_uq.main("ETTh2", 24, 1, path=HP.POLICY + "/ETTh2_H24_s1.npz")
 cov = {k: (aR <= Wd[k]).mean(2) for k in ("split", "split_aci", "risk_aci")}
 CL = dict(split="#7F8C8D", split_aci="#1F4E79", risk_aci="#2E7D32"); NM = dict(split="Split conformal", split_aci="ACI", risk_aci="Risk-scaled ACI (ours)")
@@ -69,4 +72,3 @@ a_.axhline(0.9, c="#333", lw=0.8, ls=":"); a_.axvspan(0, 7, color="#C0392B", alp
 a_.set_xlabel("Days relative to the start of a harm week"); a_.set_ylabel("Coverage (target 0.90)")
 a_.set_title("Coverage around the start of a harm week (ETTh2, seed 1)", loc="left", fontsize=9); a_.legend(frameon=False, fontsize=7.5, loc="lower left")
 fig.tight_layout(); fig.savefig(HP.FIGS + "/V4_coverage.png", dpi=220); fig.savefig(HP.FIGS + "/V4_coverage.pdf"); plt.close(fig)
-print("events", len(ev), "quadrant shares", [round((quad == q).mean(), 3) for q in range(4)])

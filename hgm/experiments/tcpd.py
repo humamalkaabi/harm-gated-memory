@@ -1,5 +1,5 @@
 from hgm import paths as HP
-import json, glob, numpy as np
+import json, glob, sys, numpy as np
 from scipy.stats import wilcoxon
 from hgm.monitors.labels import auroc
 
@@ -9,6 +9,7 @@ ann = json.load(open(HP.TCPD + "/annotations.json"))
 SERIES = ("children_per_woman", "co2_canada", "global_co2", "homeruns", "jfk_passengers", "lga_passengers", "nile",
           "quality_control_1", "quality_control_2", "quality_control_3", "quality_control_4", "seatbelts",
           "uk_coal_employ", "unemployment_nl", "us_population", "well_log")
+ALL = "--all" in sys.argv   # every eligible univariate series (21), reported in Supplementary Table S7
 
 
 def signals(y):
@@ -36,7 +37,7 @@ def signals(y):
 rows = []
 for f in sorted(glob.glob(HP.TCPD + "/datasets/*/*.json")):
     D = json.load(open(f)); name = D["name"]
-    if name not in SERIES: continue
+    if not ALL and name not in SERIES: continue
     if D["n_obs"] < 100 or D["n_dim"] != 1: continue
     y = np.array([np.nan if v is None else v for v in D["series"][0]["raw"]], float)
     if np.isnan(y).any(): y = np.interp(np.arange(len(y)), np.flatnonzero(~np.isnan(y)), y[~np.isnan(y)])
@@ -52,4 +53,4 @@ for f in sorted(glob.glob(HP.TCPD + "/datasets/*/*.json")):
 E = np.array([r["e"] for _, _, r in rows]); Sg = np.array([r["s"] for _, _, r in rows]); N = np.array([r["nov"] for _, _, r in rows]); Rk = np.array([r["risk"] for _, _, r in rows])
 print(f"\n{len(rows)} series | mean AUROC  error {E.mean():.3f}  surprise {Sg.mean():.3f}  novelty {N.mean():.3f}  risk(5) {np.nanmean(Rk):.3f}")
 print(f"error > surprise in {(E > Sg).sum()}/{len(rows)} series, Wilcoxon p = {wilcoxon(E - Sg, alternative='greater').pvalue:.4f}")
-json.dump(dict(rows=rows), open(HP.DIAG + "/tcpd_v2.json", "w"))
+json.dump(dict(rows=rows), open(HP.DIAG + ("/tcpd_all.json" if ALL else "/tcpd_v2.json"), "w"))

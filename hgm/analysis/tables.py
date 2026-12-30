@@ -109,7 +109,7 @@ def intervals():
     return r"""\begin{table*}[t]
 \centering
 \caption{Acting on anticipated harm (H3). Coverage during harm weeks (target 0.90) and Winkler score (lower is better), averaged
-over seeds; bold marks the best method. $^{\ast}$Pre-registered primary method; the last two columns give the number of runs in
+over seeds; bold marks the best method. $^{\ast}$Pre-specified primary method; the last two columns give the number of runs in
 which its coverage gain over ACI is significant (lower 95\% bound $>0$) and its Winkler ratio to ACI stays within the 5\% margin
 (upper 95\% bound $<1.05$).}
 \label{tab:intervals}

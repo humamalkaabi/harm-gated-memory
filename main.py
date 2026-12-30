@@ -24,6 +24,20 @@ def sh(args, log=None, threads=1, extra=None):
     return rc
 
 
+def archive():
+    """Move the published results and pre-trained forecasters aside, so that every experiment starts from nothing."""
+    dst = os.path.join(ROOT, "published")
+    if os.path.exists(dst): sys.exit("published/ exists already: the published files were moved before")
+    os.makedirs(dst)
+    for x in ("outputs", "checkpoints"):
+        if os.path.isdir(os.path.join(ROOT, x)): shutil.move(os.path.join(ROOT, x), os.path.join(dst, x))
+    step("outputs/ and checkpoints/ moved to published/ (move them back to use the published results again)")
+
+
+def _report(what, paths):
+    if all(os.path.exists(p) for p in paths): step(f"{what}: result exists, nothing to compute (python main.py archive moves the published files aside)")
+
+
 def step(msg): print(f"[{time.strftime('%H:%M')}] {msg}", flush=True)
 
 
@@ -60,7 +74,7 @@ def _to_file(code, out, log):
 def utility(d, s, H=24):
     out = f"{HP.DIAG}/utility_{d}_s{s}.txt"
     if os.path.exists(out): return 0
-    if not os.path.exists(f"{HP.ONLINETSF}/preds/{d}_{H}_RL_Proceed.npz"): step(f"utility {d} H{H}: no PROCEED predictions, skipped"); return 0
+    if not os.path.exists(HP.proceed(d, H, s)): step(f"utility {d} H{H}: no PROCEED predictions, skipped"); return 0
     return _to_file(f"from hgm.experiments.utility import main; main('{d}', H={H}, seed={s})", out, f"{HP.LOGS}/utility_{d}_s{s}.err")
 
 
@@ -110,10 +124,10 @@ def run_grid(datasets, H=24, jobs=None, harm_all=False):
     jobs = jobs or max(1, min(6, (os.cpu_count() or 4) - 4))
     step(f"memory {HP.MEMORY}, H = {H}, datasets {datasets}, {jobs} parallel jobs, outputs in {HP.OUT}")
     with ThreadPoolExecutor(1) as gpu, ThreadPoolExecutor(jobs) as pool:
-        base = {d: gpu.submit(baselines.run, d, H) for d in datasets}
+        base = {d: [gpu.submit(baselines.run, d, H, s) for s in seeds_of(d)] for d in datasets}
         work = []
         for d in datasets:
-            base[d].result()
+            for b in base[d]: b.result()
             work += [pool.submit(evaluate, d, s, H, harm_all) for s in seeds_of(d)]
         rcs = [f.result() for f in work]
     step(("DONE" if not any(rcs) else f"DONE with {sum(1 for r in rcs if r)} failed runs (see above)") + f" -> {HP.DIAG}")
@@ -330,7 +344,7 @@ def fix(jobs=None):
 
     rcs = []
     for rule, H, out in variants:
-        if not os.path.exists(f"{HP.ONLINETSF}/preds/ETTh1_{H}_RL_Proceed.npz"):
+        if not os.path.exists(HP.proceed("ETTh1", H, 1)):
             step(f"fix {rule} H{H}: no PROCEED predictions for H={H}, skipped"); continue
         work = [(rule, H, out, d, s) for d in ALL for s in seeds_of(d)]
         def guarded(a):
@@ -385,6 +399,23 @@ def e6(jobs=None):
     step(("E6_DONE" if not any(rcs) else f"E6_DONE with {sum(1 for r in rcs if r)} failed runs") + " -> outputs/e6_report.txt")
 
 
+def longblocks(jobs=None):
+    """H2 gate and H3 intervals with three-week bootstrap blocks; streams that were not kept are regenerated."""
+    _setup_if_needed()
+    from hgm import baselines
+    def one(a):
+        d, s = a
+        if os.path.exists(f"{HP.OUT}/reduced/{d}_s{s}.npz"): return 0
+        npz = f"{HP.POLICY}/{d}_H24_s{s}.npz"; made = not os.path.exists(npz); step(f"long blocks {d} s{s}")
+        if not baselines.run(d, 24, s) or train(d, s, "mem") or train(d, s, "plain") or policies(d, s): return 1
+        rc = sh(["-m", "hgm.analysis.long_blocks_reduce", d, str(s)], f"{HP.LOGS}/blocks_{d}_s{s}.txt")
+        if made and d in ("ECL", "Traffic") and os.path.exists(npz): os.remove(npz)
+        return rc
+    rcs = [one((d, s)) for d in ALL for s in seeds_of(d)]
+    for m in ("168", "cal"): sh(["-m", "hgm.analysis.long_blocks", m])
+    step("LONGBLOCKS_DONE" if not any(rcs) else "LONGBLOCKS_DONE with failed runs")
+
+
 def cli(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("command"); ap.add_argument("--data", default="ETTh1"); ap.add_argument("--seed", type=int, default=1)
@@ -392,19 +423,22 @@ def cli(argv):
     a = ap.parse_args(argv); c = a.command
     if c == "setup":
         from hgm import prepare; prepare.all_()
-    elif c == "train": sys.exit(train(a.data, a.seed, a.kind, a.H))
+    elif c == "archive": archive()
+    elif c == "train":
+        _report(f"train {a.data} s{a.seed} {a.kind}", [f"{HP.CKPT}/{a.data}_H{a.H}_{a.kind}_linear_s{a.seed}.pt"]); sys.exit(train(a.data, a.seed, a.kind, a.H))
     elif c == "proceed":
-        from hgm import baselines; baselines.run(a.data, a.H)
+        from hgm import baselines; baselines.run(a.data, a.H, a.seed)
     elif c == "policies": sys.exit(policies(a.data, a.seed, a.H))
     elif c == "harm": sys.exit(harm(a.data, a.seed, a.H))
     elif c == "utility": sys.exit(utility(a.data, a.seed, a.H))
     elif c == "intervals": sys.exit(intervals(a.data, a.seed, a.H))
     elif c == "stats": sys.exit(stats(a.data, a.seed, a.H))
-    elif c == "evaluate": sys.exit(evaluate(a.data, a.seed, a.H, harm_all=True))
+    elif c == "evaluate":
+        _report(f"evaluate {a.data} s{a.seed}", [f"{HP.DIAG}/{x}_{a.data}_s{a.seed}.json" for x in ("stats", "e5")]); sys.exit(evaluate(a.data, a.seed, a.H, harm_all=True))
     elif c == "grid": run_grid(ALL, a.H, a.jobs, harm_all=True)
     elif c == "phase4": phase4(a.jobs)
     elif c == "delayed": sh(["-m", "hgm.experiments.delayed_feedback"])
-    elif c == "tcpd": sh(["-m", "hgm.experiments.tcpd"])
+    elif c == "tcpd": sh(["-m", "hgm.experiments.tcpd"]); sh(["-m", "hgm.experiments.tcpd", "--all"])
     elif c == "summary": sh(["-m", "hgm.analysis.summarize"])
     elif c == "figures": sh(["-m", "hgm.analysis.figures"]); sh(["-m", "hgm.analysis.fig_framework"])
     elif c == "tables": sh(["-m", "hgm.analysis.tables"])
@@ -416,12 +450,13 @@ def cli(argv):
     elif c == "fix": fix(a.jobs)
     elif c == "e5": e5(a.jobs)
     elif c == "e6": e6(a.jobs)
+    elif c == "longblocks": longblocks(a.jobs)
     elif c == "phase3": phase3(a.jobs)
     elif c == "main": run_grid(ALL, 24, a.jobs, harm_all=True)
     elif c == "generality": phase4(a.jobs)
     elif c == "robustness": robust(a.jobs)
     elif c == "posthoc":
-        for f in (labels, review, same, fix, e5, e6): f(a.jobs)
+        for f in (labels, review, same, fix, e5, e6, longblocks): f(a.jobs)
         sensitivity()
     elif c == "reproduce": sys.exit(subprocess.call(["bash", os.path.join(ROOT, "scripts", "reproduce_paper.sh")]))
     else: ap.error(f"unknown command {c}")

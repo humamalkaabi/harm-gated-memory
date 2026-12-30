@@ -1,0 +1,14 @@
+Change Is Not Harm: third-party material
+
+The MIT License in LICENSE covers the code of this repository. It does not cover the following.
+
+OnlineTSF (https://github.com/SJTU-DMTai/OnlineTSF), commit 0a86461, runs the PROCEED baseline. It is downloaded by
+`python main.py setup` and is not included here. Its pyproject.toml declares the Apache License 2.0. The files in
+third_party/onlinetsf_patches/ are modifications of its source files and are distributed under the same license
+(https://www.apache.org/licenses/LICENSE-2.0). Each patch states what it changes.
+
+data/raw/weather.csv is the Weather benchmark as distributed with Autoformer (https://github.com/thuml/Autoformer). The
+measurements were recorded by the Max Planck Institute for Biogeochemistry, Jena (https://www.bgc-jena.mpg.de/wetter/).
+The file is included only so that the experiments can be repeated; the rights remain with the data provider.
+
+ETT, ECL, Traffic and TCPD are downloaded from the sources listed in data/README.md, under their own terms.

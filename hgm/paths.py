@@ -8,6 +8,13 @@ CKPT = CKPT_BASE if MEMORY == "titans" else os.path.join(CKPT_BASE, MEMORY)
 THIRD = os.path.join(ROOT, "third_party")
 ONLINETSF = os.path.join(THIRD, "OnlineTSF")
 TCPD = os.path.join(THIRD, "TCPD")
+
+
+def proceed(data, H, seed):
+    """PROCEED predictions paired with our seed: OnlineTSF seeds 2023, 2024, 2025 for seeds 1, 2, 3."""
+    return os.path.join(ONLINETSF, "preds", f"{data}_{H}_RL_Proceed_s{seed}.npz")
+
+
 OUT = os.environ.get("HGM_OUT", os.path.join(ROOT, "outputs"))
 POLICY = os.path.join(OUT, "policies")
 DIAG = os.path.join(OUT, "results")

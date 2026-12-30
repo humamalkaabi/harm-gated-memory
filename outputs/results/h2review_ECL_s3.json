@@ -4,55 +4,55 @@
  "H": 24,
  "pairs": {
   "P_A": {
-   "spearman_risk_utility_median": -0.315,
+   "spearman_risk_utility_median": -0.319,
    "spearman_risk_utility_iqr": [
-    -0.402,
-    -0.229
+    -0.405,
+    -0.235
    ],
-   "utility_at_harm_minus_other_median": -0.07488,
-   "share_variates_utility_higher_at_harm": 0.022,
+   "utility_at_harm_minus_other_median": -0.07792,
+   "share_variates_utility_higher_at_harm": 0.025,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 30.702,
-    "avg": 6.192,
-    "v_gate": 2.813,
-    "harm_trigger": 30.272,
+    "X": 31.006,
+    "avg": 6.39,
+    "v_gate": 2.986,
+    "harm_trigger": 30.541,
     "deployable_static": 0.0,
     "best_static_hindsight": 0.0
    }
   },
   "P_B": {
-   "spearman_risk_utility_median": -0.318,
+   "spearman_risk_utility_median": -0.322,
    "spearman_risk_utility_iqr": [
-    -0.402,
-    -0.231
+    -0.407,
+    -0.238
    ],
-   "utility_at_harm_minus_other_median": -0.076,
-   "share_variates_utility_higher_at_harm": 0.022,
+   "utility_at_harm_minus_other_median": -0.07897,
+   "share_variates_utility_higher_at_harm": 0.028,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 30.987,
-    "avg": 6.22,
-    "v_gate": 2.893,
-    "harm_trigger": 30.551,
+    "X": 31.292,
+    "avg": 6.422,
+    "v_gate": 3.063,
+    "harm_trigger": 30.82,
     "deployable_static": 0.0,
     "best_static_hindsight": 0.0
    }
   },
   "P_C": {
-   "spearman_risk_utility_median": -0.121,
+   "spearman_risk_utility_median": -0.142,
    "spearman_risk_utility_iqr": [
-    -0.228,
-    -0.008
+    -0.241,
+    -0.024
    ],
-   "utility_at_harm_minus_other_median": 0.0117,
-   "share_variates_utility_higher_at_harm": 0.757,
+   "utility_at_harm_minus_other_median": 0.01045,
+   "share_variates_utility_higher_at_harm": 0.729,
    "mse_rel_to_P_pct": {
     "P": 0.0,
-    "X": 10.635,
-    "avg": 0.65,
-    "v_gate": -0.498,
-    "harm_trigger": 10.863,
+    "X": 10.893,
+    "avg": 0.713,
+    "v_gate": -0.34,
+    "harm_trigger": 11.087,
     "deployable_static": 0.0,
     "best_static_hindsight": 0.0
    }

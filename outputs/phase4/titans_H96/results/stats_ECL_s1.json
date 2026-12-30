@@ -18,15 +18,15 @@
     "tost": true
    },
    "P-A W168": {
-    "auroc": 0.52,
+    "auroc": 0.519,
     "auroc_ci90": [
-     0.504,
+     0.503,
      0.535
     ],
     "rho": 0.058,
     "rho_ci90": [
      0.024,
-     0.088
+     0.089
     ],
     "tost": true
    },
@@ -34,25 +34,25 @@
     "auroc": 0.499,
     "auroc_ci90": [
      0.488,
-     0.509
+     0.508
     ],
     "rho": 0.013,
     "rho_ci90": [
      -0.008,
-     0.032
+     0.033
     ],
     "tost": true
    },
    "P-B W168": {
     "auroc": 0.527,
     "auroc_ci90": [
-     0.51,
+     0.508,
      0.543
     ],
     "rho": 0.073,
     "rho_ci90": [
-     0.042,
-     0.101
+     0.04,
+     0.102
     ],
     "tost": false
    },
@@ -60,78 +60,78 @@
     "auroc": 0.532,
     "auroc_ci90": [
      0.522,
-     0.54
+     0.541
     ],
     "rho": 0.066,
     "rho_ci90": [
      0.043,
-     0.084
+     0.085
     ],
     "tost": true
    },
    "P-C W168": {
     "auroc": 0.517,
     "auroc_ci90": [
-     0.499,
-     0.535
+     0.498,
+     0.534
     ],
     "rho": 0.051,
     "rho_ci90": [
      0.013,
-     0.09
+     0.088
     ],
     "tost": true
    }
   },
   "gates": {
    "bayes_sw(P,A)": {
-    "improvement_pct": -0.57,
-    "upper95_pct": 0.7,
+    "improvement_pct": -0.11,
+    "upper95_pct": 1.17,
     "supported": false
    },
    "bayes_mix(P,A)": {
-    "improvement_pct": -0.27,
-    "upper95_pct": 0.87,
+    "improvement_pct": -0.11,
+    "upper95_pct": 1.14,
     "supported": false
    },
    "lcb(P,A)": {
-    "improvement_pct": -0.4,
-    "upper95_pct": 0.91,
+    "improvement_pct": -0.41,
+    "upper95_pct": 0.9,
     "supported": false
    },
    "hedge(P,A)": {
     "improvement_pct": -0.12,
-    "upper95_pct": 1.11,
+    "upper95_pct": 1.1,
     "supported": false
    },
    "bayes_sw(P,B)": {
-    "improvement_pct": -0.62,
-    "upper95_pct": 0.73,
+    "improvement_pct": -0.15,
+    "upper95_pct": 1.18,
     "supported": false
    },
    "bayes_mix(P,B)": {
-    "improvement_pct": -0.27,
-    "upper95_pct": 0.97,
+    "improvement_pct": -0.17,
+    "upper95_pct": 1.17,
     "supported": false
    },
    "lcb(P,B)": {
     "improvement_pct": -0.48,
-    "upper95_pct": 0.9,
+    "upper95_pct": 0.89,
     "supported": false
    },
    "hedge(P,B)": {
     "improvement_pct": -0.18,
-    "upper95_pct": 1.18,
+    "upper95_pct": 1.16,
     "supported": false
    },
    "bayes_sw(P,C)": {
     "improvement_pct": -3.9,
-    "upper95_pct": -1.79,
+    "upper95_pct": -1.81,
     "supported": true
    },
    "bayes_mix(P,C)": {
-    "improvement_pct": -3.85,
-    "upper95_pct": -1.68,
+    "improvement_pct": -3.86,
+    "upper95_pct": -1.77,
     "supported": true
    },
    "lcb(P,C)": {
@@ -141,7 +141,7 @@
    },
    "hedge(P,C)": {
     "improvement_pct": -1.65,
-    "upper95_pct": -0.49,
+    "upper95_pct": -0.5,
     "supported": true
    }
   }

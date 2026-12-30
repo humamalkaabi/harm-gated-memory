@@ -6,9 +6,9 @@ from hgm.policies.gates import gate
 from hgm.monitors.labels import auroc
 
 
-def streams(data, H=24, seed=1, gate_dir=None, tag="RL_Proceed"):
+def streams(data, H=24, seed=1, gate_dir=None):
     z, tr, va, end = load(data)
-    P = np.load(f"{HP.ONLINETSF}/preds/{data}_{H}_{tag}.npz")["pred"].transpose(0, 2, 1)
+    P = np.load(HP.proceed(data, H, seed))["pred"].transpose(0, 2, 1)
     f = f"{gate_dir or HP.POLICY}/{data}_H{H}_s{seed}.npz"
     G = dict(np.load(f)); off = va - tr; n = len(P)
     Y = {"P": P, **{k: G[k][off:off + n] for k in ("A", "B", "C")}}

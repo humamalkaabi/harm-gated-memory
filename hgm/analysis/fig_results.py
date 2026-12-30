@@ -13,7 +13,7 @@ SIG = ["risk", "err_day", "d3a", "cusum", "ph", "adwin", "kswin", "ddm", "hddm",
 NAME = dict(risk="Risk monitor (ours)", err_day="Revealed error, 1 day", d3a="D3A test", cusum="CUSUM",
             ph="Page-Hinkley", adwin="ADWIN", kswin="KSWIN", ddm="DDM", hddm="HDDM-A",
             novelty="Input novelty", surprise="Memory surprise")
-SETTINGS = [("Titans\n$H$=24", [os.path.join(OUT, "results"), os.path.join(OUT, "results_main_extra")]),
+SETTINGS = [("Titans\n$H$=24", [os.path.join(OUT, "results")]),
             ("GDN\n$H$=24", [os.path.join(OUT, "phase4", "gdn_H24", "results")]),
             ("TTT\n$H$=24", [os.path.join(OUT, "phase4", "ttt_H24", "results")]),
             ("Titans\n$H$=48", [os.path.join(OUT, "phase4", "titans_H48", "results")]),
