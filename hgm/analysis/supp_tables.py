@@ -11,7 +11,7 @@ med = lambda v: float(np.median(v))
 def labels():
     L = [r"""\begin{table}[t]
 \centering
-\caption{Sensitivity of H1 to the definition of harm (post hoc). \emph{Spearman}: label-free, within-variate rank correlation between each signal and the future log-risk $R$. \emph{AUROC}: positives are the top 10\% of $R$ within each variate; negatives are the pre-specified set (low harm, high input change), low harm with low input change, or every non-positive point. Entries are medians over runs (surprise: range); the last two columns count runs whose 95\% block-bootstrap lower bound of the difference exceeds zero (500 resamples, so counts can differ by up to two runs from Table~\ref{tab:h1}, which uses 2000).}
+\caption{Sensitivity of H1 to the definition of harm (post hoc). \emph{Spearman}: threshold-free, within-variate rank correlation between each signal and the future log-risk $R$. \emph{AUROC}: positives are the top 10\% of $R$ within each variate; negatives are the pre-specified set (low harm, high input change), low harm with low input change, or every non-positive point. Entries are medians over runs (surprise: range); the last two columns count runs whose 95\% block-bootstrap lower bound of the difference exceeds zero (500 resamples, so counts can differ by up to two runs from Table~\ref{tab:h1}, which uses 2000).}
 \label{tab:labels}
 \small
 \setlength{\tabcolsep}{4pt}

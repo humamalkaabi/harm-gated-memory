@@ -92,7 +92,7 @@ def label_robust():
     a_.axhline(0, c="#888", lw=0.7)
     a_.set_xticks(range(len(SRC))); a_.set_xticklabels([n for _, n in SRC], fontsize=7)
     a_.set_ylabel("Spearman correlation with future harm $R$")
-    a_.set_title("(a) Label-free: rank correlation with future harm", loc="left", fontsize=8.5)
+    a_.set_title("(a) Threshold-free: rank correlation with future harm", loc="left", fontsize=8.5)
     a_.legend(frameon=False, fontsize=6.6, loc="upper right", ncol=2, handlelength=1.2, columnspacing=0.8)
     a_.set_ylim(-0.25, 0.68)
     a_ = ax[1]
