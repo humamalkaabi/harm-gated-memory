@@ -3,7 +3,7 @@
 Official code for the paper
 
 > **Change Is Not Harm: Surprise, Risk and Adaptation Utility in Test-Time Memory for Online Forecasting**
-> Humam Alkaabi. Submitted to *Neural Networks*.
+> Humam M. Abdulsahib, Weaam Hussein Ali, Foad Ghaderi. Submitted to *Neural Networks*.
 
 Test-time memories such as Titans write more strongly when an input is surprising, which makes surprise a tempting
 signal of when an online forecaster is in difficulty. The paper separates three quantities that this conflates:
@@ -152,7 +152,7 @@ annotated change points come from [TCPD](https://github.com/alan-turing-institut
 ```bibtex
 @article{alkaabi2026change,
   title   = {Change Is Not Harm: Surprise, Risk and Adaptation Utility in Test-Time Memory for Online Forecasting},
-  author  = {Alkaabi, Humam},
+  author  = {Abdulsahib, Humam M. and Ali, Weaam Hussein and Ghaderi, Foad},
   journal = {Neural Networks},
   note    = {Under review},
   year    = {2026}

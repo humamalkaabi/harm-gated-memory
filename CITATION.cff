@@ -2,7 +2,11 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
 title: "Change Is Not Harm: Surprise, Risk and Adaptation Utility in Test-Time Memory for Online Forecasting"
 authors:
-  - family-names: Alkaabi
-    given-names: Humam
+  - family-names: Abdulsahib
+    given-names: Humam M.
+  - family-names: Ali
+    given-names: Weaam Hussein
+  - family-names: Ghaderi
+    given-names: Foad
 license: MIT
 repository-code: "https://github.com/humamalkaabi/harm-gated-memory"
