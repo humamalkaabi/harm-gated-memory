@@ -1,4 +1,4 @@
-"""Post hoc repetition of the H2 gate and H3 intervals with longer bootstrap blocks (Supplementary Section S5).
+"""Post hoc repetition of the H2 gate and H3 intervals with longer bootstrap blocks (Supplementary Table S7).
 usage: python -m hgm.analysis.long_blocks 168|504|cal     (cal: three calendar weeks, the reported setting)"""
 import glob, json, os, sys
 import numpy as np
