@@ -33,7 +33,7 @@ risk protect against harm.
   <img src="assets/auroc_heatmap.png" width="90%" alt="AUROC of every harm signal">
 </p>
 
-The surprise of an instance-normalised memory is close to chance as a signal of harm (AUROC 0.40 to 0.57), while
+The surprise of an instance-normalised memory is close to chance as a signal of harm (AUROC 0.40 to 0.58), while
 the forecaster's own revealed losses anticipate the continuation of harm on six of seven datasets (mean AUROC 0.74
 to 0.83). The full results, every post hoc analysis and every departure from the pre-specified design are reported
 in the paper and its Supplementary Material.
