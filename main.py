@@ -425,6 +425,20 @@ def lossharm(jobs=None):
     step("LOSSHARM_DONE")
 
 
+def memorychecks(jobs=None):
+    """The untrained memory with and without instance normalisation, and the forecasts with a zero memory read-out (ETT and Weather)."""
+    def one(a):
+        d, s = a
+        if os.path.exists(f"{HP.DIAG}/memory_checks_{d}_s{s}.json"): return 0
+        if train(d, s, "mem") or train(d, s, "plain") or policies(d, s): return 1
+        step(f"memory checks {d} s{s}")
+        return sh(["-m", "hgm.experiments.memory_checks", d, str(s)], f"{HP.LOGS}/memchecks_{d}_s{s}.txt")
+    runs = [(d, s) for d in ALL if d not in ("ECL", "Traffic") for s in seeds_of(d)]
+    with ThreadPoolExecutor(jobs or 3) as ex: rcs = list(ex.map(one, runs))
+    sh(["-m", "hgm.experiments.memory_checks"])
+    step("MEMORYCHECKS_DONE" if not any(rcs) else "MEMORYCHECKS_DONE with failed runs")
+
+
 def proceedrows(jobs=None):
     """PROCEED without the first H-1 test rows: every H2 decision at H = 24, test MSE at H = 96 on ETTh1 and ETTh2."""
     from hgm import baselines
@@ -481,11 +495,12 @@ def cli(argv):
     elif c == "longblocks": longblocks(a.jobs)
     elif c == "lossharm": lossharm(a.jobs)
     elif c == "proceedrows": proceedrows(a.jobs)
+    elif c == "memorychecks": memorychecks(a.jobs)
     elif c == "main": run_grid(ALL, 24, a.jobs, harm_all=True)
     elif c == "generality": phase4(a.jobs)
     elif c == "robustness": robust(a.jobs)
     elif c == "posthoc":
-        for f in (labels, review, same, fix, e5, e6, longblocks, lossharm, proceedrows): f(a.jobs)
+        for f in (labels, review, same, fix, e5, e6, longblocks, lossharm, proceedrows, memorychecks): f(a.jobs)
         sensitivity()
     elif c == "reproduce": sys.exit(subprocess.call(["bash", os.path.join(ROOT, "scripts", "reproduce_paper.sh")]))
     else: ap.error(f"unknown command {c}")

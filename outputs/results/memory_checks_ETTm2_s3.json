@@ -1,0 +1,16 @@
+{
+ "data": "ETTm2",
+ "seed": 3,
+ "H": 24,
+ "variates": 7,
+ "auroc": {
+  "untrained_raw": 0.591,
+  "untrained_normalised": 0.435,
+  "benchmark_memory": 0.425
+ },
+ "test_mse": {
+  "with_readout": 0.789278,
+  "zero_readout": 0.755708,
+  "change_pct": -4.25
+ }
+}

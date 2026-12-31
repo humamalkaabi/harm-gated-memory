@@ -20,6 +20,7 @@ run hgm.analysis.same_model_summary
 run hgm.analysis.loss_thresholds
 run hgm.analysis.added_value
 run hgm.analysis.proceed_rows
+run hgm.experiments.memory_checks
 run hgm.analysis.fig_results
 run hgm.analysis.fig_teaser
 run hgm.analysis.tab_decisions

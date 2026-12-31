@@ -1,0 +1,16 @@
+{
+ "data": "Weather",
+ "seed": 1,
+ "H": 24,
+ "variates": 21,
+ "auroc": {
+  "untrained_raw": 0.801,
+  "untrained_normalised": 0.548,
+  "benchmark_memory": 0.553
+ },
+ "test_mse": {
+  "with_readout": 0.771118,
+  "zero_readout": 0.849174,
+  "change_pct": 10.12
+ }
+}

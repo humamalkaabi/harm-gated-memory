@@ -131,6 +131,7 @@ or step by step:
 | `python main.py posthoc` | every post hoc analysis (Section 5.2 and Supplementary Material); `longblocks` runs only the three-week bootstrap blocks |
 | `python main.py lossharm` | harm by the size of the loss; the value that surprise adds to revealed loss and volatility (Section 5.2, Table S5) |
 | `python main.py proceedrows` | PROCEED without the first $H-1$ test rows (Section 3.1, Table S8) |
+| `python main.py memorychecks` | the untrained memory with and without instance normalisation; forecasts with a zero memory read-out (Section 5.2, Supplementary S1) |
 
 **A single run** (after `python main.py archive`; otherwise the published result is found and nothing is computed):
 

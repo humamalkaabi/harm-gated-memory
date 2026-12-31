@@ -1,0 +1,16 @@
+{
+ "data": "ETTh2",
+ "seed": 3,
+ "H": 24,
+ "variates": 7,
+ "auroc": {
+  "untrained_raw": 0.642,
+  "untrained_normalised": 0.428,
+  "benchmark_memory": 0.423
+ },
+ "test_mse": {
+  "with_readout": 6.84162,
+  "zero_readout": 2.618525,
+  "change_pct": -61.73
+ }
+}
