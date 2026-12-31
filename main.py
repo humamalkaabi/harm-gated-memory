@@ -410,6 +410,40 @@ def longblocks(jobs=None):
     step("LONGBLOCKS_DONE" if not any(rcs) else "LONGBLOCKS_DONE with failed runs")
 
 
+def lossharm(jobs=None):
+    """Harm by the size of the loss, and the value that surprise adds to revealed loss and input volatility."""
+    if not os.path.exists(f"{HP.DIAG}/loss_thresholds.json") or not os.path.exists(f"{HP.DIAG}/added_value.json"):
+        for d in ALL:
+            for s in seeds_of(d):
+                if os.path.exists(f"{HP.OUT}/harm_signals/{d}_s{s}.npz"): continue
+                npz = f"{HP.POLICY}/{d}_H24_s{s}.npz"; made = not os.path.exists(npz); step(f"harm signals {d} s{s}")
+                if train(d, s, "mem") or train(d, s, "plain") or policies(d, s): return step(f"FAILED {d} s{s}")
+                rc = sh(["-m", "hgm.experiments.harm_signals", d, str(s)], f"{HP.LOGS}/signals_{d}_s{s}.txt")
+                if made and d in ("ECL", "Traffic") and os.path.exists(npz): os.remove(npz)
+                if rc: return
+    for m in ("loss_thresholds", "added_value"): sh(["-m", f"hgm.analysis.{m}", str(jobs or 3)])
+    step("LOSSHARM_DONE")
+
+
+def proceedrows(jobs=None):
+    """PROCEED without the first H-1 test rows: every H2 decision at H = 24, test MSE at H = 96 on ETTh1 and ETTh2."""
+    from hgm import baselines
+    def one(d, s, H):
+        if os.path.exists(f"{HP.DIAG}/proceed_rows_{d}_s{s}_H{H}.json"): return 0
+        _setup_if_needed(); npz = f"{HP.POLICY}/{d}_H{H}_s{s}.npz"; made = not os.path.exists(npz); step(f"PROCEED rows {d} H{H} s{s}")
+        if H == 24 and (train(d, s, "mem") or train(d, s, "plain") or policies(d, s)): return 1
+        if not baselines.run(d, H, s): return 1
+        os.environ["HGM_PROCEED_NO_TEST_ROWS"] = "1"
+        try: ok = baselines.run(d, H, s)
+        finally: del os.environ["HGM_PROCEED_NO_TEST_ROWS"]
+        rc = sh(["-m", "hgm.analysis.proceed_rows", d, str(s), str(H)], f"{HP.LOGS}/rows_{d}_s{s}_H{H}.txt") if ok else 1
+        if made and d in ("ECL", "Traffic") and os.path.exists(npz): os.remove(npz)
+        return rc
+    rcs = [one(d, s, 24) for d in ALL for s in seeds_of(d)] + [one(d, s, 96) for d in ("ETTh1", "ETTh2") for s in SEEDS]
+    sh(["-m", "hgm.analysis.proceed_rows"])
+    step("PROCEEDROWS_DONE" if not any(rcs) else "PROCEEDROWS_DONE with failed runs")
+
+
 def cli(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("command"); ap.add_argument("--data", default="ETTh1"); ap.add_argument("--seed", type=int, default=1)
@@ -445,11 +479,13 @@ def cli(argv):
     elif c == "e5": e5(a.jobs)
     elif c == "e6": e6(a.jobs)
     elif c == "longblocks": longblocks(a.jobs)
+    elif c == "lossharm": lossharm(a.jobs)
+    elif c == "proceedrows": proceedrows(a.jobs)
     elif c == "main": run_grid(ALL, 24, a.jobs, harm_all=True)
     elif c == "generality": phase4(a.jobs)
     elif c == "robustness": robust(a.jobs)
     elif c == "posthoc":
-        for f in (labels, review, same, fix, e5, e6, longblocks): f(a.jobs)
+        for f in (labels, review, same, fix, e5, e6, longblocks, lossharm, proceedrows): f(a.jobs)
         sensitivity()
     elif c == "reproduce": sys.exit(subprocess.call(["bash", os.path.join(ROOT, "scripts", "reproduce_paper.sh")]))
     else: ap.error(f"unknown command {c}")

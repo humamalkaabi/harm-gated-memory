@@ -1,0 +1,31 @@
+From 3d2b46d22d0427a74e63941c4c2c293504212dfd Mon Sep 17 00:00:00 2001
+From: Humam Alkaabi <humamalkaabi@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 04:11:36 +0000
+Subject: [PATCH] Option to leave the first H-1 test rows out of the validation
+ updates (default: official behaviour)
+
+---
+ exp/exp_proceed.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/exp/exp_proceed.py b/exp/exp_proceed.py
+index 45f75a0..d488256 100644
+--- a/exp/exp_proceed.py
++++ b/exp/exp_proceed.py
+@@ -1,3 +1,4 @@
++import os
+ import copy
+ import numpy as np
+ import torch
+@@ -36,7 +37,7 @@ class Exp_Proceed(Exp_Online):
+         if valid_data is None:
+             valid_data = get_dataset(self.args, 'val', self.device,
+                                      wrap_class=self.args.wrap_data_class + [Dataset_Recent],
+-                                     **self.wrap_data_kwargs, take_post=self.args.pred_len - 1)
++                                     **self.wrap_data_kwargs, take_post=0 if os.environ.get('HGM_PROCEED_NO_TEST_ROWS') else self.args.pred_len - 1)
+         valid_loader = get_dataloader(valid_data, self.args, 'online')
+         model_optim = self._select_optimizer()
+         criterion = self._select_criterion()
+-- 
+2.43.0
+

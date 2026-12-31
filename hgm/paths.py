@@ -11,8 +11,10 @@ TCPD = os.path.join(THIRD, "TCPD")
 
 
 def proceed(data, H, seed):
-    """PROCEED predictions paired with our seed: OnlineTSF seeds 2023, 2024, 2025 for seeds 1, 2, 3."""
-    return os.path.join(ONLINETSF, "preds", f"{data}_{H}_RL_Proceed_s{seed}.npz")
+    """PROCEED predictions paired with our seed: OnlineTSF seeds 2023, 2024, 2025 for seeds 1, 2, 3.
+    HGM_PROCEED_NO_TEST_ROWS=1 selects the post hoc version whose validation updates leave out the first H-1 test rows."""
+    tag = "_notestrows" if os.environ.get("HGM_PROCEED_NO_TEST_ROWS") else ""
+    return os.path.join(ONLINETSF, "preds", f"{data}_{H}_RL_Proceed_s{seed}{tag}.npz")
 
 
 OUT = os.environ.get("HGM_OUT", os.path.join(ROOT, "outputs"))

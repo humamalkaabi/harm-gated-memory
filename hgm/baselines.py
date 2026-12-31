@@ -18,9 +18,10 @@ def run(data, H=24, seed=1, threads=4):
               "--online_method", "Proceed", "--bottleneck_dim", "32", "--concept_dim", "50", "--online_learning_rate", "0.00003",
               "--learning_rate", "0.003", "--lradj", "type3", "--pin_gpu", pin])]
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), PYTHONUNBUFFERED="1", PROCEED_SEED=str(2022 + seed))
+    alt = "_notestrows" if env.get("HGM_PROCEED_NO_TEST_ROWS") else ""
     for tag, pred, extra in jobs:
         e = dict(env, SAVE_PRED=pred) if pred else env
-        with open(f"{T}/logs/online/RLinear_{data}_{H}_s{seed}_{tag}.log", "w") as f:
+        with open(f"{T}/logs/online/RLinear_{data}_{H}_s{seed}_{tag}{alt}.log", "w") as f:
             subprocess.run(base + extra, cwd=T, env=e, stdout=f, stderr=subprocess.STDOUT)
     ok = os.path.exists(out)
     print(f"{data} H{H} seed {seed}: PROCEED predictions {'saved' if ok else 'MISSING (see ' + T + '/logs/online)'}")

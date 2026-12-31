@@ -9,7 +9,7 @@ ann = json.load(open(HP.TCPD + "/annotations.json"))
 SERIES = ("children_per_woman", "co2_canada", "global_co2", "homeruns", "jfk_passengers", "lga_passengers", "nile",
           "quality_control_1", "quality_control_2", "quality_control_3", "quality_control_4", "seatbelts",
           "uk_coal_employ", "unemployment_nl", "us_population", "well_log")
-ALL = "--all" in sys.argv   # every eligible univariate series (21), reported in Supplementary Table S7
+ALL = "--all" in sys.argv   # every eligible univariate series (21), reported in Supplementary Table S8
 
 
 def signals(y):

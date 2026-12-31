@@ -107,7 +107,9 @@ forecasters in `checkpoints/`. This writes the result tables of the paper to `ou
 (`python main.py setup`). Figure S3 needs a forecast stream, which is too large to include and takes a few minutes to
 regenerate: `python main.py policies --data ETTh2 --seed 1`. The framework diagram is not generated from results.
 PROCEED uses seeds 2023, 2024 and 2025, paired with our seeds 1, 2 and 3. The `proceed_seed2023/` folders keep the earlier H2 results
-of seeds 2 and 3, in which every seed was paired with the single PROCEED run of seed 2023; no table uses them.
+of seeds 2 and 3, in which every seed was paired with the single PROCEED run of seed 2023; no table uses them. The daily signals
+of the main runs are in `outputs/harm_signals/`: `python main.py lossharm` recomputes its two analyses from them once
+`outputs/results/loss_thresholds.json` and `added_value.json` are removed.
 
 **All experiments from scratch** (several days on one laptop CPU; every step is resumable). A step whose result exists is
 skipped, so first move the published results and forecasters aside:
@@ -127,6 +129,8 @@ or step by step:
 | `python main.py delayed` | controlled change, Proposition 3 (Section 5.1) |
 | `python main.py tcpd` | annotated change points: the 16 series of Section 5.1 and all 21 eligible series |
 | `python main.py posthoc` | every post hoc analysis (Section 5.2 and Supplementary Material); `longblocks` runs only the three-week bootstrap blocks |
+| `python main.py lossharm` | harm by the size of the loss; the value that surprise adds to revealed loss and volatility (Section 5.2, Table S5) |
+| `python main.py proceedrows` | PROCEED without the first $H-1$ test rows (Section 3.1, Table S8) |
 
 **A single run** (after `python main.py archive`; otherwise the published result is found and nothing is computed):
 

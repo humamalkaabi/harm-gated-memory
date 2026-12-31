@@ -1,0 +1,1085 @@
+[
+ {
+  "run": "ECL_s1",
+  "variates": 321,
+  "decisions": 805,
+  "evaluated": 708,
+  "r2": {
+   "base": 0.3412,
+   "daily": 0.3405,
+   "weekly": 0.3366,
+   "raw": 0.3405,
+   "volatility": 0.2101
+  },
+  "daily": [
+   -0.00107,
+   -0.00381,
+   0.00109
+  ],
+  "weekly": [
+   -0.00709,
+   -0.01832,
+   0.00141
+  ],
+  "raw_memory": [
+   -0.00112,
+   -0.00351,
+   0.00097
+  ],
+  "revealed_loss_over_volatility": [
+   0.16602,
+   0.11957,
+   0.20811
+  ],
+  "daily_per_variate": [
+   -0.00674,
+   -0.01315,
+   -0.00149
+  ],
+  "daily_trees": [
+   -0.00043,
+   -0.00198,
+   0.00106
+  ],
+  "auroc": {
+   "base": 0.7912,
+   "daily": 0.7914,
+   "difference": [
+    0.00016,
+    -0.00077,
+    0.00123
+   ]
+  },
+  "partial_rank_correlation": [
+   0.01217,
+   -0.01592,
+   0.03662
+  ]
+ },
+ {
+  "run": "ECL_s2",
+  "variates": 321,
+  "decisions": 805,
+  "evaluated": 708,
+  "r2": {
+   "base": 0.3424,
+   "daily": 0.3407,
+   "weekly": 0.3357,
+   "raw": 0.3416,
+   "volatility": 0.2113
+  },
+  "daily": [
+   -0.00256,
+   -0.00707,
+   0.00089
+  ],
+  "weekly": [
+   -0.01011,
+   -0.02497,
+   0.00086
+  ],
+  "raw_memory": [
+   -0.0011,
+   -0.00333,
+   0.00077
+  ],
+  "revealed_loss_over_volatility": [
+   0.16618,
+   0.12006,
+   0.20827
+  ],
+  "daily_per_variate": [
+   -0.01028,
+   -0.01778,
+   -0.00442
+  ],
+  "daily_trees": [
+   -0.00104,
+   -0.00311,
+   0.00081
+  ],
+  "auroc": {
+   "base": 0.792,
+   "daily": 0.7916,
+   "difference": [
+    -0.00037,
+    -0.00192,
+    0.00096
+   ]
+  },
+  "partial_rank_correlation": [
+   0.00851,
+   -0.02099,
+   0.03482
+  ]
+ },
+ {
+  "run": "ECL_s3",
+  "variates": 321,
+  "decisions": 805,
+  "evaluated": 708,
+  "r2": {
+   "base": 0.3423,
+   "daily": 0.3416,
+   "weekly": 0.3379,
+   "raw": 0.3413,
+   "volatility": 0.2111
+  },
+  "daily": [
+   -0.00114,
+   -0.00375,
+   0.00097
+  ],
+  "weekly": [
+   -0.00672,
+   -0.01685,
+   0.0007
+  ],
+  "raw_memory": [
+   -0.00153,
+   -0.00529,
+   0.00143
+  ],
+  "revealed_loss_over_volatility": [
+   0.16636,
+   0.12005,
+   0.20859
+  ],
+  "daily_per_variate": [
+   -0.00759,
+   -0.01419,
+   -0.00229
+  ],
+  "daily_trees": [
+   -0.00138,
+   -0.00318,
+   0.00014
+  ],
+  "auroc": {
+   "base": 0.7924,
+   "daily": 0.7924,
+   "difference": [
+    -2e-05,
+    -0.00113,
+    0.00113
+   ]
+  },
+  "partial_rank_correlation": [
+   0.016,
+   -0.01396,
+   0.0414
+  ]
+ },
+ {
+  "run": "ETTh1_s1",
+  "variates": 7,
+  "decisions": 433,
+  "evaluated": 336,
+  "r2": {
+   "base": 0.3144,
+   "daily": 0.3077,
+   "weekly": 0.2978,
+   "raw": 0.3155,
+   "volatility": 0.2821
+  },
+  "daily": [
+   -0.00964,
+   -0.03077,
+   0.00829
+  ],
+  "weekly": [
+   -0.02417,
+   -0.06758,
+   0.01149
+  ],
+  "raw_memory": [
+   0.00168,
+   -0.0177,
+   0.02012
+  ],
+  "revealed_loss_over_volatility": [
+   0.04499,
+   0.01341,
+   0.08532
+  ],
+  "daily_per_variate": [
+   -0.02157,
+   -0.03853,
+   -0.00278
+  ],
+  "daily_trees": [
+   -0.025,
+   -0.04304,
+   -0.00628
+  ],
+  "auroc": {
+   "base": 0.7299,
+   "daily": 0.7298,
+   "difference": [
+    -5e-05,
+    -0.01729,
+    0.01622
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.03423,
+   -0.11448,
+   0.05022
+  ]
+ },
+ {
+  "run": "ETTh2_s1",
+  "variates": 7,
+  "decisions": 433,
+  "evaluated": 336,
+  "r2": {
+   "base": 0.2267,
+   "daily": 0.2134,
+   "weekly": 0.1915,
+   "raw": 0.2057,
+   "volatility": 0.1978
+  },
+  "daily": [
+   -0.01719,
+   -0.02181,
+   -0.00337
+  ],
+  "weekly": [
+   -0.04554,
+   -0.07552,
+   -0.00201
+  ],
+  "raw_memory": [
+   -0.02712,
+   -0.04786,
+   0.03115
+  ],
+  "revealed_loss_over_volatility": [
+   0.036,
+   -0.02486,
+   0.1053
+  ],
+  "daily_per_variate": [
+   -0.02536,
+   -0.03291,
+   -0.00118
+  ],
+  "daily_trees": [
+   0.01492,
+   -0.00964,
+   0.02619
+  ],
+  "auroc": {
+   "base": 0.6989,
+   "daily": 0.7062,
+   "difference": [
+    0.0073,
+    -0.0043,
+    0.0248
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.05682,
+   -0.14478,
+   0.03743
+  ]
+ },
+ {
+  "run": "ETTh2_s2",
+  "variates": 7,
+  "decisions": 433,
+  "evaluated": 336,
+  "r2": {
+   "base": 0.1503,
+   "daily": 0.1536,
+   "weekly": 0.1189,
+   "raw": 0.1351,
+   "volatility": 0.1364
+  },
+  "daily": [
+   0.00381,
+   -0.01686,
+   0.03432
+  ],
+  "weekly": [
+   -0.03696,
+   -0.15869,
+   0.03256
+  ],
+  "raw_memory": [
+   -0.01791,
+   -0.03115,
+   0.02545
+  ],
+  "revealed_loss_over_volatility": [
+   0.01616,
+   -0.04967,
+   0.05911
+  ],
+  "daily_per_variate": [
+   -0.03016,
+   -0.03384,
+   -0.00143
+  ],
+  "daily_trees": [
+   0.01178,
+   -0.00413,
+   0.01931
+  ],
+  "auroc": {
+   "base": 0.614,
+   "daily": 0.5876,
+   "difference": [
+    -0.0264,
+    -0.05115,
+    0.03748
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.03465,
+   -0.11923,
+   0.0605
+  ]
+ },
+ {
+  "run": "ETTh2_s3",
+  "variates": 7,
+  "decisions": 433,
+  "evaluated": 336,
+  "r2": {
+   "base": 0.1448,
+   "daily": 0.1197,
+   "weekly": 0.097,
+   "raw": 0.13,
+   "volatility": 0.1312
+  },
+  "daily": [
+   -0.02943,
+   -0.05571,
+   0.01063
+  ],
+  "weekly": [
+   -0.05595,
+   -0.13864,
+   -0.0077
+  ],
+  "raw_memory": [
+   -0.01732,
+   -0.02869,
+   0.00306
+  ],
+  "revealed_loss_over_volatility": [
+   0.0157,
+   -0.0439,
+   0.0616
+  ],
+  "daily_per_variate": [
+   -0.04788,
+   -0.05513,
+   -0.00565
+  ],
+  "daily_trees": [
+   0.00865,
+   0.00309,
+   0.01869
+  ],
+  "auroc": {
+   "base": 0.5988,
+   "daily": 0.5963,
+   "difference": [
+    -0.00251,
+    -0.03301,
+    0.04705
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.03177,
+   -0.12168,
+   0.07159
+  ]
+ },
+ {
+  "run": "ETTm1_s1",
+  "variates": 7,
+  "decisions": 435,
+  "evaluated": 338,
+  "r2": {
+   "base": 0.3132,
+   "daily": 0.3131,
+   "weekly": 0.3093,
+   "raw": 0.3093,
+   "volatility": 0.2526
+  },
+  "daily": [
+   -0.00017,
+   -0.00342,
+   0.00301
+  ],
+  "weekly": [
+   -0.00577,
+   -0.01638,
+   0.0033
+  ],
+  "raw_memory": [
+   -0.00572,
+   -0.03359,
+   0.01619
+  ],
+  "revealed_loss_over_volatility": [
+   0.08108,
+   0.00865,
+   0.1571
+  ],
+  "daily_per_variate": [
+   -0.00305,
+   -0.01553,
+   0.00659
+  ],
+  "daily_trees": [
+   -0.003,
+   -0.01596,
+   0.00896
+  ],
+  "auroc": {
+   "base": 0.7002,
+   "daily": 0.7025,
+   "difference": [
+    0.00239,
+    -0.00086,
+    0.00539
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.01548,
+   -0.08803,
+   0.06722
+  ]
+ },
+ {
+  "run": "ETTm1_s2",
+  "variates": 7,
+  "decisions": 435,
+  "evaluated": 338,
+  "r2": {
+   "base": 0.3127,
+   "daily": 0.3123,
+   "weekly": 0.3067,
+   "raw": 0.308,
+   "volatility": 0.2525
+  },
+  "daily": [
+   -0.00058,
+   -0.00715,
+   0.00498
+  ],
+  "weekly": [
+   -0.00865,
+   -0.02036,
+   0.00071
+  ],
+  "raw_memory": [
+   -0.00682,
+   -0.03625,
+   0.01683
+  ],
+  "revealed_loss_over_volatility": [
+   0.08047,
+   0.00773,
+   0.15734
+  ],
+  "daily_per_variate": [
+   0.00264,
+   -0.00298,
+   0.00896
+  ],
+  "daily_trees": [
+   -0.00206,
+   -0.01524,
+   0.00978
+  ],
+  "auroc": {
+   "base": 0.701,
+   "daily": 0.7034,
+   "difference": [
+    0.00241,
+    -0.00411,
+    0.00841
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.01478,
+   -0.07109,
+   0.05314
+  ]
+ },
+ {
+  "run": "ETTm1_s3",
+  "variates": 7,
+  "decisions": 435,
+  "evaluated": 338,
+  "r2": {
+   "base": 0.3118,
+   "daily": 0.3109,
+   "weekly": 0.3049,
+   "raw": 0.3081,
+   "volatility": 0.2523
+  },
+  "daily": [
+   -0.00121,
+   -0.00381,
+   0.00121
+  ],
+  "weekly": [
+   -0.00997,
+   -0.01996,
+   -0.00366
+  ],
+  "raw_memory": [
+   -0.0053,
+   -0.03388,
+   0.01681
+  ],
+  "revealed_loss_over_volatility": [
+   0.07958,
+   0.00594,
+   0.15659
+  ],
+  "daily_per_variate": [
+   -0.00165,
+   -0.01525,
+   0.0078
+  ],
+  "daily_trees": [
+   0.00527,
+   -0.00548,
+   0.01431
+  ],
+  "auroc": {
+   "base": 0.7004,
+   "daily": 0.6998,
+   "difference": [
+    -0.0006,
+    -0.00425,
+    0.0025
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.02223,
+   -0.0864,
+   0.05586
+  ]
+ },
+ {
+  "run": "ETTm2_s1",
+  "variates": 7,
+  "decisions": 435,
+  "evaluated": 338,
+  "r2": {
+   "base": 0.12,
+   "daily": 0.1193,
+   "weekly": 0.0925,
+   "raw": 0.1176,
+   "volatility": 0.0752
+  },
+  "daily": [
+   -0.00078,
+   -0.00857,
+   0.00081
+  ],
+  "weekly": [
+   -0.03125,
+   -0.06078,
+   -0.00233
+  ],
+  "raw_memory": [
+   -0.00274,
+   -0.01562,
+   0.00565
+  ],
+  "revealed_loss_over_volatility": [
+   0.0484,
+   -0.05463,
+   0.05489
+  ],
+  "daily_per_variate": [
+   0.00692,
+   -0.00098,
+   0.00787
+  ],
+  "daily_trees": [
+   1e-05,
+   -0.00487,
+   0.01385
+  ],
+  "auroc": {
+   "base": 0.5397,
+   "daily": 0.5302,
+   "difference": [
+    -0.00956,
+    -0.01987,
+    0.00443
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.00783,
+   -0.07212,
+   0.05762
+  ]
+ },
+ {
+  "run": "ETTm2_s2",
+  "variates": 7,
+  "decisions": 435,
+  "evaluated": 338,
+  "r2": {
+   "base": 0.1213,
+   "daily": 0.1192,
+   "weekly": 0.1054,
+   "raw": 0.1236,
+   "volatility": 0.076
+  },
+  "daily": [
+   -0.00242,
+   -0.01489,
+   0.00107
+  ],
+  "weekly": [
+   -0.01805,
+   -0.06149,
+   -0.00271
+  ],
+  "raw_memory": [
+   0.00266,
+   -0.01571,
+   0.00866
+  ],
+  "revealed_loss_over_volatility": [
+   0.04897,
+   -0.05692,
+   0.05615
+  ],
+  "daily_per_variate": [
+   0.01614,
+   -0.00048,
+   0.01844
+  ],
+  "daily_trees": [
+   -0.00064,
+   -0.005,
+   0.01507
+  ],
+  "auroc": {
+   "base": 0.5368,
+   "daily": 0.5171,
+   "difference": [
+    -0.01975,
+    -0.03347,
+    0.00015
+   ]
+  },
+  "partial_rank_correlation": [
+   0.01289,
+   -0.0467,
+   0.07818
+  ]
+ },
+ {
+  "run": "ETTm2_s3",
+  "variates": 7,
+  "decisions": 435,
+  "evaluated": 338,
+  "r2": {
+   "base": 0.1249,
+   "daily": 0.1212,
+   "weekly": 0.0908,
+   "raw": 0.1223,
+   "volatility": 0.0786
+  },
+  "daily": [
+   -0.00423,
+   -0.0051,
+   0.00067
+  ],
+  "weekly": [
+   -0.03895,
+   -0.06026,
+   -0.00328
+  ],
+  "raw_memory": [
+   -0.00291,
+   -0.02149,
+   0.00625
+  ],
+  "revealed_loss_over_volatility": [
+   0.05021,
+   -0.05738,
+   0.05764
+  ],
+  "daily_per_variate": [
+   -0.00865,
+   -0.0105,
+   0.00424
+  ],
+  "daily_trees": [
+   -0.00152,
+   -0.00535,
+   0.01195
+  ],
+  "auroc": {
+   "base": 0.538,
+   "daily": 0.5402,
+   "difference": [
+    0.0021,
+    -0.00206,
+    0.00998
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.03294,
+   -0.09832,
+   0.03292
+  ]
+ },
+ {
+  "run": "Traffic_s1",
+  "variates": 862,
+  "decisions": 531,
+  "evaluated": 434,
+  "r2": {
+   "base": 0.0647,
+   "daily": 0.0652,
+   "weekly": 0.0707,
+   "raw": 0.0647,
+   "volatility": 0.0278
+  },
+  "daily": [
+   0.00057,
+   -0.00098,
+   0.01071
+  ],
+  "weekly": [
+   0.00638,
+   0.00362,
+   0.02499
+  ],
+  "raw_memory": [
+   0.0,
+   -0.0002,
+   3e-05
+  ],
+  "revealed_loss_over_volatility": [
+   0.03798,
+   0.01665,
+   0.14772
+  ],
+  "daily_per_variate": [
+   2e-05,
+   -0.00196,
+   0.00236
+  ],
+  "daily_trees": [
+   0.00056,
+   7e-05,
+   0.00432
+  ],
+  "auroc": {
+   "base": 0.6179,
+   "daily": 0.6173,
+   "difference": [
+    -0.00059,
+    -0.00699,
+    0.00577
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.04864,
+   -0.07341,
+   -0.01917
+  ]
+ },
+ {
+  "run": "Traffic_s2",
+  "variates": 862,
+  "decisions": 531,
+  "evaluated": 434,
+  "r2": {
+   "base": 0.0597,
+   "daily": 0.0603,
+   "weekly": 0.0628,
+   "raw": 0.0597,
+   "volatility": 0.0258
+  },
+  "daily": [
+   0.00065,
+   -0.00072,
+   0.01017
+  ],
+  "weekly": [
+   0.00331,
+   0.00082,
+   0.02255
+  ],
+  "raw_memory": [
+   4e-05,
+   -0.00023,
+   7e-05
+  ],
+  "revealed_loss_over_volatility": [
+   0.03478,
+   0.01498,
+   0.14696
+  ],
+  "daily_per_variate": [
+   -0.00045,
+   -0.00442,
+   0.00025
+  ],
+  "daily_trees": [
+   0.0005,
+   -0.0,
+   0.00483
+  ],
+  "auroc": {
+   "base": 0.618,
+   "daily": 0.617,
+   "difference": [
+    -0.00094,
+    -0.00939,
+    0.0067
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.04581,
+   -0.07126,
+   -0.01655
+  ]
+ },
+ {
+  "run": "Traffic_s3",
+  "variates": 862,
+  "decisions": 531,
+  "evaluated": 434,
+  "r2": {
+   "base": 0.0642,
+   "daily": 0.0644,
+   "weekly": 0.0655,
+   "raw": 0.0642,
+   "volatility": 0.0274
+  },
+  "daily": [
+   0.00024,
+   -0.00093,
+   0.00771
+  ],
+  "weekly": [
+   0.0014,
+   -0.0009,
+   0.01807
+  ],
+  "raw_memory": [
+   6e-05,
+   -0.0002,
+   0.0001
+  ],
+  "revealed_loss_over_volatility": [
+   0.03783,
+   0.01671,
+   0.14856
+  ],
+  "daily_per_variate": [
+   -0.00043,
+   -0.00414,
+   0.00072
+  ],
+  "daily_trees": [
+   0.00051,
+   -7e-05,
+   0.00483
+  ],
+  "auroc": {
+   "base": 0.617,
+   "daily": 0.6163,
+   "difference": [
+    -0.00077,
+    -0.00964,
+    0.00611
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.04027,
+   -0.0704,
+   -0.00465
+  ]
+ },
+ {
+  "run": "Weather_s1",
+  "variates": 21,
+  "decisions": 259,
+  "evaluated": 162,
+  "r2": {
+   "base": 0.2003,
+   "daily": 0.1988,
+   "weekly": 0.2008,
+   "raw": 0.2152,
+   "volatility": 0.1926
+  },
+  "daily": [
+   -0.00194,
+   -0.0069,
+   0.0019
+  ],
+  "weekly": [
+   0.00056,
+   -0.0217,
+   0.01938
+  ],
+  "raw_memory": [
+   0.01864,
+   0.00452,
+   0.04678
+  ],
+  "revealed_loss_over_volatility": [
+   0.00951,
+   -0.00028,
+   0.02971
+  ],
+  "daily_per_variate": [
+   -0.00145,
+   -0.00527,
+   0.00478
+  ],
+  "daily_trees": [
+   0.0033,
+   -0.00397,
+   0.01186
+  ],
+  "auroc": {
+   "base": 0.8257,
+   "daily": 0.827,
+   "difference": [
+    0.00131,
+    -0.0086,
+    0.01413
+   ]
+  },
+  "partial_rank_correlation": [
+   0.01001,
+   -0.03659,
+   0.04853
+  ]
+ },
+ {
+  "run": "Weather_s2",
+  "variates": 21,
+  "decisions": 259,
+  "evaluated": 162,
+  "r2": {
+   "base": 0.1997,
+   "daily": 0.1978,
+   "weekly": 0.2028,
+   "raw": 0.2145,
+   "volatility": 0.1918
+  },
+  "daily": [
+   -0.00237,
+   -0.01189,
+   0.00422
+  ],
+  "weekly": [
+   0.00383,
+   -0.04464,
+   0.03243
+  ],
+  "raw_memory": [
+   0.01847,
+   0.00455,
+   0.04663
+  ],
+  "revealed_loss_over_volatility": [
+   0.00974,
+   -0.00048,
+   0.03043
+  ],
+  "daily_per_variate": [
+   -0.00042,
+   -0.00362,
+   0.00461
+  ],
+  "daily_trees": [
+   0.00271,
+   -0.00373,
+   0.0107
+  ],
+  "auroc": {
+   "base": 0.836,
+   "daily": 0.8358,
+   "difference": [
+    -0.00028,
+    -0.0109,
+    0.01255
+   ]
+  },
+  "partial_rank_correlation": [
+   0.00731,
+   -0.03612,
+   0.04292
+  ]
+ },
+ {
+  "run": "Weather_s3",
+  "variates": 21,
+  "decisions": 259,
+  "evaluated": 162,
+  "r2": {
+   "base": 0.1993,
+   "daily": 0.1973,
+   "weekly": 0.1995,
+   "raw": 0.214,
+   "volatility": 0.1915
+  },
+  "daily": [
+   -0.0025,
+   -0.0109,
+   0.00328
+  ],
+  "weekly": [
+   0.00018,
+   -0.04287,
+   0.02524
+  ],
+  "raw_memory": [
+   0.0184,
+   0.00459,
+   0.04583
+  ],
+  "revealed_loss_over_volatility": [
+   0.00967,
+   -0.00017,
+   0.02956
+  ],
+  "daily_per_variate": [
+   -0.00157,
+   -0.00481,
+   0.00363
+  ],
+  "daily_trees": [
+   -0.00488,
+   -0.01179,
+   0.0043
+  ],
+  "auroc": {
+   "base": 0.828,
+   "daily": 0.828,
+   "difference": [
+    -5e-05,
+    -0.01138,
+    0.01138
+   ]
+  },
+  "partial_rank_correlation": [
+   -0.00263,
+   -0.04109,
+   0.02896
+  ]
+ }
+]

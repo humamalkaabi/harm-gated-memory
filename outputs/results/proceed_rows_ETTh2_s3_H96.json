@@ -1,0 +1,11 @@
+{
+ "data": "ETTh2",
+ "seed": 3,
+ "H": 96,
+ "with_test_rows": {
+  "mse": 5.873083268847318
+ },
+ "without_test_rows": {
+  "mse": 5.863890792478024
+ }
+}
