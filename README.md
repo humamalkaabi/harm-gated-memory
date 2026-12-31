@@ -130,7 +130,7 @@ or step by step:
 | `python main.py tcpd` | annotated change points: the 16 series of Section 5.1 and all 21 eligible series |
 | `python main.py posthoc` | every post hoc analysis (Section 5.2 and Supplementary Material); `longblocks` runs only the three-week bootstrap blocks |
 | `python main.py lossharm` | harm by the size of the loss; the value that surprise adds to revealed loss and volatility (Section 5.2, Table S5) |
-| `python main.py proceedrows` | PROCEED without the first $H-1$ test rows (Section 3.1, Table S8) |
+| `python main.py proceedrows` | PROCEED without the first $H-1$ test rows, $H=24$, 48 and 96 (Sections 3.1 and 5.5, Table S8) |
 | `python main.py memorychecks` | the untrained memory with and without instance normalisation; forecasts with a zero memory read-out (Section 5.2, Supplementary S1) |
 
 **A single run** (after `python main.py archive`; otherwise the published result is found and nothing is computed):

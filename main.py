@@ -440,12 +440,14 @@ def memorychecks(jobs=None):
 
 
 def proceedrows(jobs=None):
-    """PROCEED without the first H-1 test rows: every H2 decision at H = 24, test MSE at H = 96 on ETTh1 and ETTh2."""
+    """PROCEED without the first H-1 test rows: every H2 decision at H = 24, 48 and 96 (19 runs each)."""
     from hgm import baselines
     def one(d, s, H):
         if os.path.exists(f"{HP.DIAG}/proceed_rows_{d}_s{s}_H{H}.json"): return 0
-        _setup_if_needed(); npz = f"{HP.POLICY}/{d}_H{H}_s{s}.npz"; made = not os.path.exists(npz); step(f"PROCEED rows {d} H{H} s{s}")
-        if H == 24 and (train(d, s, "mem") or train(d, s, "plain") or policies(d, s)): return 1
+        _setup_if_needed(); out = HP.OUT if H == 24 else os.path.join(ROOT, "outputs", "phase4", f"titans_H{H}")
+        npz = f"{out}/policies/{d}_H{H}_s{s}.npz"; made = not os.path.exists(npz); step(f"PROCEED rows {d} H{H} s{s}")
+        if train(d, s, "mem", H) or train(d, s, "plain", H): return 1
+        if made and sh(["-m", "hgm.experiments.policies", d, str(H), str(s)], f"{HP.LOGS}/policies_{d}_s{s}_H{H}.txt", extra={"HGM_OUT": out}): return 1
         if not baselines.run(d, H, s): return 1
         os.environ["HGM_PROCEED_NO_TEST_ROWS"] = "1"
         try: ok = baselines.run(d, H, s)
@@ -453,7 +455,7 @@ def proceedrows(jobs=None):
         rc = sh(["-m", "hgm.analysis.proceed_rows", d, str(s), str(H)], f"{HP.LOGS}/rows_{d}_s{s}_H{H}.txt") if ok else 1
         if made and d in ("ECL", "Traffic") and os.path.exists(npz): os.remove(npz)
         return rc
-    rcs = [one(d, s, 24) for d in ALL for s in seeds_of(d)] + [one(d, s, 96) for d in ("ETTh1", "ETTh2") for s in SEEDS]
+    rcs = [one(d, s, H) for H in (24, 48, 96) for d in ALL for s in seeds_of(d)]
     sh(["-m", "hgm.analysis.proceed_rows"])
     step("PROCEEDROWS_DONE" if not any(rcs) else "PROCEEDROWS_DONE with failed runs")
 

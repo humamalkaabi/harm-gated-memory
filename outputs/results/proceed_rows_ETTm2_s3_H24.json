@@ -223,7 +223,8 @@
     "upper975_pct": -0.4796,
     "supported975": true
    }
-  }
+  },
+  "best_gate_vs_best_static_pp": -3.727611
  },
  "without_test_rows": {
   "mse": 0.6872552570789797,
@@ -446,6 +447,7 @@
     "upper975_pct": -0.361,
     "supported975": true
    }
-  }
+  },
+  "best_gate_vs_best_static_pp": -3.762484
  }
 }
