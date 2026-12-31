@@ -19,7 +19,9 @@ def boot_blocks(n, size):
         yield np.concatenate([blocks[j] for j in RNG.integers(0, len(blocks), len(blocks))])
 
 
-def h6(data, seed, gate_dir):
+def h6(data, seed, gate_dir, digits=(3, 2)):
+    """H2 decisions of one run; digits: decimals stored for the correlations and for the percentages."""
+    da, dp = digits
     Y, tgt = U.streams(data, H, seed, gate_dir); n, B, _ = tgt.shape; warm = 720
     Ls = {k: ((v - tgt) ** 2).mean(2) for k, v in Y.items()}; out = {"pred": {}, "gates": {}}
     for X in ("A", "B", "C"):
@@ -37,9 +39,9 @@ def h6(data, seed, gate_dir):
             bs21 = np.array([stat(r) for r in boot_blocks(len(idx), 21)])
             ca21 = np.nanpercentile(bs21[:, 0], [5, 95]); cr21 = np.nanpercentile(bs21[:, 1], [5, 95])
             ok21 = bool(ca21[0] > 0.45 and ca21[1] < 0.55 and cr21[0] > -0.10 and cr21[1] < 0.10)
-            out["pred"][f"P-{X} W{W}"] = dict(auroc=round(pt[0], 3), auroc_ci90=np.round(ci_a, 3).tolist(),
-                                              rho=round(pt[1], 3), rho_ci90=np.round(ci_r, 3).tolist(), tost=ok,
-                                              auroc_ci90_b21=np.round(ca21, 3).tolist(), rho_ci90_b21=np.round(cr21, 3).tolist(), tost_b21=ok21)
+            out["pred"][f"P-{X} W{W}"] = dict(auroc=round(pt[0], da), auroc_ci90=np.round(ci_a, da).tolist(),
+                                              rho=round(pt[1], da), rho_ci90=np.round(ci_r, da).tolist(), tost=ok,
+                                              auroc_ci90_b21=np.round(ca21, da).tolist(), rho_ci90_b21=np.round(cr21, da).tolist(), tost_b21=ok21)
         sc = slice(warm, None); avg = (Y["P"] + Y[X]) / 2; la = ((avg - tgt) ** 2).mean((1, 2))[sc]
         wX = {}
         for b in range(B):
@@ -54,8 +56,8 @@ def h6(data, seed, gate_dir):
             imp = lambda r: (la[r].mean() - lg[r].mean()) / la[r].mean()
             bs = np.array([imp(r) for r in boot_blocks(len(la), 168)])
             ub = float(np.percentile(bs, 95)); ub975 = float(np.percentile(bs, 97.5))
-            out["gates"][f"{k}(P,{X})"] = dict(improvement_pct=round(100 * imp(np.arange(len(la))), 2), upper95_pct=round(100 * ub, 2), supported=ub < 0.005,
-                                               upper975_pct=round(100 * ub975, 2), supported975=ub975 < 0.005)
+            out["gates"][f"{k}(P,{X})"] = dict(improvement_pct=round(100 * imp(np.arange(len(la))), dp), upper95_pct=round(100 * ub, dp), supported=ub < 0.005,
+                                               upper975_pct=round(100 * ub975, dp), supported975=ub975 < 0.005)
     return out
 
 

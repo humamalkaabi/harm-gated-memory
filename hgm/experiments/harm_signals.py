@@ -1,5 +1,6 @@
 """Signals, target and input change at the daily decision times of H1, per variate: the input of hgm/analysis/loss_thresholds.py and
 hgm/analysis/added_value.py. Definitions of hgm/experiments/harm_detection.py and surprise_change.py; needs the forecast stream of policy A.
+The daily means of the raw-memory surprise and of the 16-value volatility leave out the last step of the day, unlike surprise_change.py.
 usage: python -m hgm.experiments.harm_signals DATA SEED"""
 import os, sys
 import numpy as np, torch

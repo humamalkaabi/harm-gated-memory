@@ -7,6 +7,8 @@ def run(data, H=24, seed=1, threads=4):
     T = HP.ONLINETSF; out = HP.proceed(data, H, seed)
     if os.path.exists(out): print(f"{data} H{H} seed {seed}: PROCEED predictions exist, skipped"); return True
     if not os.path.exists(f"{T}/run.py"): print("OnlineTSF is not set up: run  python main.py setup"); return False
+    if os.environ.get("HGM_PROCEED_NO_TEST_ROWS") and "HGM_PROCEED_NO_TEST_ROWS" not in open(f"{T}/exp/exp_proceed.py").read():
+        print("this copy of OnlineTSF lacks patch 0006: delete third_party/OnlineTSF and run  python main.py setup"); return False
     os.makedirs(f"{T}/logs/online", exist_ok=True); os.makedirs(f"{T}/preds", exist_ok=True)
     import torch
     pin = "True" if torch.cuda.is_available() else "False"

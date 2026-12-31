@@ -109,7 +109,7 @@ regenerate: `python main.py policies --data ETTh2 --seed 1`. The framework diagr
 PROCEED uses seeds 2023, 2024 and 2025, paired with our seeds 1, 2 and 3. The `proceed_seed2023/` folders keep the earlier H2 results
 of seeds 2 and 3, in which every seed was paired with the single PROCEED run of seed 2023; no table uses them. The daily signals
 of the main runs are in `outputs/harm_signals/`: `python main.py lossharm` recomputes its two analyses from them once
-`outputs/results/loss_thresholds.json` and `added_value.json` are removed.
+`outputs/results/loss_thresholds.json`, `added_value.json` and `added_value_clipped.json` are removed.
 
 **All experiments from scratch** (several days on one laptop CPU; every step is resumable). A step whose result exists is
 skipped, so first move the published results and forecasters aside:

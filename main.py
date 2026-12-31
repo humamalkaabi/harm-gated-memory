@@ -412,7 +412,7 @@ def longblocks(jobs=None):
 
 def lossharm(jobs=None):
     """Harm by the size of the loss, and the value that surprise adds to revealed loss and input volatility."""
-    if not os.path.exists(f"{HP.DIAG}/loss_thresholds.json") or not os.path.exists(f"{HP.DIAG}/added_value.json"):
+    if not all(os.path.exists(f"{HP.DIAG}/{k}.json") for k in ("loss_thresholds", "added_value", "added_value_clipped")):
         for d in ALL:
             for s in seeds_of(d):
                 if os.path.exists(f"{HP.OUT}/harm_signals/{d}_s{s}.npz"): continue
@@ -420,7 +420,7 @@ def lossharm(jobs=None):
                 if train(d, s, "mem") or train(d, s, "plain") or policies(d, s): return step(f"FAILED {d} s{s}")
                 rc = sh(["-m", "hgm.experiments.harm_signals", d, str(s)], f"{HP.LOGS}/signals_{d}_s{s}.txt")
                 if made and d in ("ECL", "Traffic") and os.path.exists(npz): os.remove(npz)
-                if rc: return
+                if rc: return step(f"FAILED harm signals {d} s{s}, see {HP.LOGS}/signals_{d}_s{s}.txt")
     for m in ("loss_thresholds", "added_value"): sh(["-m", f"hgm.analysis.{m}", str(jobs or 3)])
     step("LOSSHARM_DONE")
 

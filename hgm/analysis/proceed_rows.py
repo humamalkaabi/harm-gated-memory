@@ -13,7 +13,7 @@ if len(sys.argv) > 3 and sys.argv[1] == "--version":              # one version,
     r = {"mse": float(np.mean([((P[i].T - w[i]) ** 2).mean(dtype=np.float64) for i in range(warm, len(P))]))}; del P
     if H == 24:
         from hgm.analysis import stats
-        r.update(stats.h6(data, seed, HP.POLICY))
+        r.update(stats.h6(data, seed, HP.POLICY, digits=(4, 4)))
     json.dump(r, open(sys.argv[5], "w"), default=float); sys.exit()
 
 if len(sys.argv) > 2:

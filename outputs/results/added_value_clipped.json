@@ -1,0 +1,382 @@
+[
+ {
+  "run": "ECL_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.047,
+  "share_of_largest_0.1pct_errors": 0.041,
+  "daily": [
+   -0.00104,
+   -0.00376,
+   0.00111
+  ],
+  "weekly": [
+   -0.00704,
+   -0.01827,
+   0.00141
+  ],
+  "revealed_loss_over_volatility": [
+   0.16649,
+   0.11976,
+   0.20879
+  ]
+ },
+ {
+  "run": "ECL_s2",
+  "share_of_largest_0.1pct_errors_unclipped": 0.047,
+  "share_of_largest_0.1pct_errors": 0.041,
+  "daily": [
+   -0.00253,
+   -0.00705,
+   0.00091
+  ],
+  "weekly": [
+   -0.0101,
+   -0.02514,
+   0.0009
+  ],
+  "revealed_loss_over_volatility": [
+   0.16665,
+   0.12044,
+   0.20905
+  ]
+ },
+ {
+  "run": "ECL_s3",
+  "share_of_largest_0.1pct_errors_unclipped": 0.047,
+  "share_of_largest_0.1pct_errors": 0.042,
+  "daily": [
+   -0.00112,
+   -0.00374,
+   0.00098
+  ],
+  "weekly": [
+   -0.00673,
+   -0.01696,
+   0.00072
+  ],
+  "revealed_loss_over_volatility": [
+   0.16684,
+   0.12045,
+   0.20929
+  ]
+ },
+ {
+  "run": "ETTh1_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.016,
+  "share_of_largest_0.1pct_errors": 0.016,
+  "daily": [
+   -0.00964,
+   -0.03077,
+   0.00829
+  ],
+  "weekly": [
+   -0.02417,
+   -0.06758,
+   0.01149
+  ],
+  "revealed_loss_over_volatility": [
+   0.04499,
+   0.01341,
+   0.08532
+  ]
+ },
+ {
+  "run": "ETTh2_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.127,
+  "share_of_largest_0.1pct_errors": 0.025,
+  "daily": [
+   -0.01762,
+   -0.04841,
+   -0.00337
+  ],
+  "weekly": [
+   -0.06695,
+   -0.0884,
+   -0.00201
+  ],
+  "revealed_loss_over_volatility": [
+   0.023,
+   -0.02872,
+   0.125
+  ]
+ },
+ {
+  "run": "ETTh2_s2",
+  "share_of_largest_0.1pct_errors_unclipped": 0.128,
+  "share_of_largest_0.1pct_errors": 0.033,
+  "daily": [
+   -3e-05,
+   -0.01693,
+   0.04227
+  ],
+  "weekly": [
+   -0.09552,
+   -0.16116,
+   0.03396
+  ],
+  "revealed_loss_over_volatility": [
+   -0.00445,
+   -0.05488,
+   0.07929
+  ]
+ },
+ {
+  "run": "ETTh2_s3",
+  "share_of_largest_0.1pct_errors_unclipped": 0.128,
+  "share_of_largest_0.1pct_errors": 0.035,
+  "daily": [
+   -0.04397,
+   -0.06103,
+   0.01063
+  ],
+  "weekly": [
+   -0.10411,
+   -0.14363,
+   -0.0077
+  ],
+  "revealed_loss_over_volatility": [
+   -0.00431,
+   -0.04893,
+   0.07871
+  ]
+ },
+ {
+  "run": "ETTm1_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.017,
+  "share_of_largest_0.1pct_errors": 0.017,
+  "daily": [
+   -0.00017,
+   -0.00342,
+   0.00301
+  ],
+  "weekly": [
+   -0.00577,
+   -0.01638,
+   0.0033
+  ],
+  "revealed_loss_over_volatility": [
+   0.08108,
+   0.00865,
+   0.1571
+  ]
+ },
+ {
+  "run": "ETTm1_s2",
+  "share_of_largest_0.1pct_errors_unclipped": 0.017,
+  "share_of_largest_0.1pct_errors": 0.017,
+  "daily": [
+   -0.00058,
+   -0.00715,
+   0.00498
+  ],
+  "weekly": [
+   -0.00865,
+   -0.02036,
+   0.00071
+  ],
+  "revealed_loss_over_volatility": [
+   0.08047,
+   0.00773,
+   0.15734
+  ]
+ },
+ {
+  "run": "ETTm1_s3",
+  "share_of_largest_0.1pct_errors_unclipped": 0.017,
+  "share_of_largest_0.1pct_errors": 0.017,
+  "daily": [
+   -0.00121,
+   -0.00381,
+   0.00121
+  ],
+  "weekly": [
+   -0.00997,
+   -0.01996,
+   -0.00366
+  ],
+  "revealed_loss_over_volatility": [
+   0.07958,
+   0.00594,
+   0.15659
+  ]
+ },
+ {
+  "run": "ETTm2_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.217,
+  "share_of_largest_0.1pct_errors": 0.047,
+  "daily": [
+   -0.01028,
+   -0.01641,
+   0.00079
+  ],
+  "weekly": [
+   -0.08967,
+   -0.14859,
+   -0.00234
+  ],
+  "revealed_loss_over_volatility": [
+   0.03918,
+   -0.05465,
+   0.13619
+  ]
+ },
+ {
+  "run": "ETTm2_s2",
+  "share_of_largest_0.1pct_errors_unclipped": 0.215,
+  "share_of_largest_0.1pct_errors": 0.048,
+  "daily": [
+   -0.01351,
+   -0.01804,
+   0.00106
+  ],
+  "weekly": [
+   -0.07143,
+   -0.09351,
+   -0.0027
+  ],
+  "revealed_loss_over_volatility": [
+   0.0372,
+   -0.05696,
+   0.13407
+  ]
+ },
+ {
+  "run": "ETTm2_s3",
+  "share_of_largest_0.1pct_errors_unclipped": 0.215,
+  "share_of_largest_0.1pct_errors": 0.046,
+  "daily": [
+   -0.00917,
+   -0.03353,
+   0.00065
+  ],
+  "weekly": [
+   -0.10175,
+   -0.1858,
+   -0.0033
+  ],
+  "revealed_loss_over_volatility": [
+   0.03888,
+   -0.05741,
+   0.13483
+  ]
+ },
+ {
+  "run": "Traffic_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.752,
+  "share_of_largest_0.1pct_errors": 0.054,
+  "daily": [
+   0.00703,
+   0.00298,
+   0.01163
+  ],
+  "weekly": [
+   0.01784,
+   0.00653,
+   0.02974
+  ],
+  "revealed_loss_over_volatility": [
+   0.12448,
+   0.09764,
+   0.1546
+  ]
+ },
+ {
+  "run": "Traffic_s2",
+  "share_of_largest_0.1pct_errors_unclipped": 0.771,
+  "share_of_largest_0.1pct_errors": 0.054,
+  "daily": [
+   0.0069,
+   0.00315,
+   0.0107
+  ],
+  "weekly": [
+   0.01479,
+   0.00571,
+   0.02532
+  ],
+  "revealed_loss_over_volatility": [
+   0.12359,
+   0.09654,
+   0.15365
+  ]
+ },
+ {
+  "run": "Traffic_s3",
+  "share_of_largest_0.1pct_errors_unclipped": 0.756,
+  "share_of_largest_0.1pct_errors": 0.054,
+  "daily": [
+   0.0054,
+   0.00261,
+   0.00814
+  ],
+  "weekly": [
+   0.01078,
+   0.00231,
+   0.02013
+  ],
+  "revealed_loss_over_volatility": [
+   0.12535,
+   0.09843,
+   0.15545
+  ]
+ },
+ {
+  "run": "Weather_s1",
+  "share_of_largest_0.1pct_errors_unclipped": 0.178,
+  "share_of_largest_0.1pct_errors": 0.028,
+  "daily": [
+   -0.00344,
+   -0.01149,
+   0.00343
+  ],
+  "weekly": [
+   -0.00267,
+   -0.03775,
+   0.02719
+  ],
+  "revealed_loss_over_volatility": [
+   0.02028,
+   0.00035,
+   0.0399
+  ]
+ },
+ {
+  "run": "Weather_s2",
+  "share_of_largest_0.1pct_errors_unclipped": 0.179,
+  "share_of_largest_0.1pct_errors": 0.028,
+  "daily": [
+   -0.0054,
+   -0.02006,
+   0.00653
+  ],
+  "weekly": [
+   -0.00922,
+   -0.07691,
+   0.04321
+  ],
+  "revealed_loss_over_volatility": [
+   0.02076,
+   2e-05,
+   0.04116
+  ]
+ },
+ {
+  "run": "Weather_s3",
+  "share_of_largest_0.1pct_errors_unclipped": 0.178,
+  "share_of_largest_0.1pct_errors": 0.028,
+  "daily": [
+   -0.00491,
+   -0.01776,
+   0.00544
+  ],
+  "weekly": [
+   -0.01077,
+   -0.07194,
+   0.03643
+  ],
+  "revealed_loss_over_volatility": [
+   0.02026,
+   0.00072,
+   0.0396
+  ]
+ }
+]

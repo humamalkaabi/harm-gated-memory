@@ -1,5 +1,6 @@
 """Does surprise add out-of-sample value for future harm once revealed loss and input volatility are known? (post hoc, Section 5.2 and Table S5)
-usage: python -m hgm.analysis.added_value [JOBS]     writes outputs/results/added_value.json and outputs/tables/tab_added.tex"""
+usage: python -m hgm.analysis.added_value [JOBS]     writes outputs/results/added_value.json and outputs/tables/tab_added.tex, and
+outputs/results/added_value_clipped.json: the linear model with the target also clipped at 8 training standard deviations (a check made after the results)."""
 import glob, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -18,12 +19,12 @@ def features(D):
     return X
 
 
-def rolling(X, R, gap, names, kind, every):
+def rolling(X, R, gap, names, kind, every, clip=np.inf):
     """Predictions of the standardised target; the training decisions of decision i are those up to i - gap, whose target week is fully revealed."""
     m, B = R.shape; F = np.stack([X[k] for k in names], -1); P = np.full((m, B), np.nan); Z = np.full((m, B), np.nan); i0 = FIRST + gap - 1; q = F.shape[-1]
     for i in range(i0, m, every):
         tr = slice(0, i - gap + 1); te = slice(i, min(m, i + every)); mu, sd = F[tr].mean(0), F[tr].std(0) + 1e-8; ry, rs = R[tr].mean(0), R[tr].std(0) + 1e-8
-        A = np.clip((F[tr] - mu) / sd, -8, 8); T = np.clip((F[te] - mu) / sd, -8, 8); y = (R[tr] - ry) / rs; Z[te] = (R[te] - ry) / rs
+        A = np.clip((F[tr] - mu) / sd, -8, 8); T = np.clip((F[te] - mu) / sd, -8, 8); y = np.clip((R[tr] - ry) / rs, -clip, clip); Z[te] = np.clip((R[te] - ry) / rs, -clip, clip)
         if kind == "linear":
             a = A.reshape(-1, q); P[te] = T @ np.linalg.solve(a.T @ a + 1e-3 * len(a) * np.eye(q), a.T @ y.reshape(-1))
         elif kind == "per_variate":
@@ -71,6 +72,15 @@ def one(f):
     o["partial_rank_correlation"] = interval(num / B); return o
 
 
+def clipped(f):
+    """A few variates of Traffic whose loss hardly varies in the first training decisions dominate the pooled error; here the target is clipped as the features are."""
+    D = np.load(f); R = D["R"].astype(float); m = len(R); X = features(D); gap = int(np.ceil((D["W"] + D["H"]) / D["d"])); o = {"run": os.path.basename(f)[:-4]}
+    for key, clip in (("share_of_largest_0.1pct_errors_unclipped", np.inf), ("share_of_largest_0.1pct_errors", 8)):
+        P, Z, i0 = rolling(X, R, gap, BASE, "linear", EVERY, clip); e = np.sort(((Z - P)[i0:] ** 2).ravel())[::-1]; o[key] = round(float(e[:max(1, e.size // 1000)].sum() / e.sum()), 3)
+    C = counts(m - i0, 21); p = {k: rolling(X, R, gap, SETS[k], "linear", EVERY, 8)[0] for k in ("daily", "weekly", "volatility")}
+    o["daily"] = gain(P, p["daily"], Z, i0, C); o["weekly"] = gain(P, p["weekly"], Z, i0, C); o["revealed_loss_over_volatility"] = gain(p["volatility"], P, Z, i0, C); return o
+
+
 def table(res):
     f = lambda x, k: (lambda t: "0" + "." + "0" * k if float(t) == 0 else t)(f"{x:.{k}f}"); mt = lambda t: f"${t}$" if t.startswith("-") else t
     def rng(v, k=1):
@@ -85,10 +95,15 @@ def table(res):
 
 
 if __name__ == "__main__":
-    out = f"{HP.DIAG}/added_value.json"
-    if not os.path.exists(out):
-        with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 3) as e: res = list(e.map(one, sorted(glob.glob(f"{HP.OUT}/harm_signals/*_s*.npz"))))
-        json.dump(res, open(out, "w"), indent=1)
+    out, out_clipped = f"{HP.DIAG}/added_value.json", f"{HP.DIAG}/added_value_clipped.json"
+    for g, fn in ((one, out), (clipped, out_clipped)):
+        if os.path.exists(fn): continue
+        with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 3) as e: res = list(e.map(g, sorted(glob.glob(f"{HP.OUT}/harm_signals/*_s*.npz"))))
+        json.dump(res, open(fn, "w"), indent=1)
     res = json.load(open(out)); t = table(res); open(f"{HP.TABLES}/tab_added.tex", "w").write(t + "\n"); print(t)
     for k in ("daily", "weekly", "daily_trees", "daily_per_variate", "raw_memory", "revealed_loss_over_volatility"):
         print(f"{k:30} {100 * min(o[k][0] for o in res):6.1f}% to {100 * max(o[k][0] for o in res):5.1f}%   lower bound above zero in {sum(o[k][1] > 0 for o in res)}/{len(res)} runs, upper bound below 1% in {sum(o[k][2] < .01 for o in res)}")
+    print("target clipped at 8 training standard deviations")
+    for name, X in (("Traffic", [o for o in json.load(open(out_clipped)) if "Traffic" in o["run"]]), ("other datasets", [o for o in json.load(open(out_clipped)) if "Traffic" not in o["run"]])):
+        for k in ("daily", "weekly", "revealed_loss_over_volatility"):
+            print(f"{name:15} {k:30} {100 * min(o[k][0] for o in X):6.1f}% to {100 * max(o[k][0] for o in X):5.1f}%   lower bound above zero in {sum(o[k][1] > 0 for o in X)}/{len(X)} runs")

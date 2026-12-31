@@ -13,6 +13,13 @@ def load(prefix, dirs):
     return list(out.values())
 
 
+def holm_adjusted(x):
+    """Holm-adjusted p-values from the stored one-sided p-values; the stored adjusted values are rounded. Level 2.5%, as for the 95% intervals."""
+    keys = sorted(x["holm"], key=lambda k: x["p_one_sided"][k]); run, out = 0.0, {}
+    for i, k in enumerate(keys): run = max(run, min(1.0, (len(keys) - i) * x["p_one_sided"][k])); out[k] = run
+    return out
+
+
 def h1(dirs):
     X = load("e5v3_", dirs); by = {d: [x for x in X if x["data"] == d] for d in DATA}; by = {d: v for d, v in by.items() if v}
     sig = ["surprise", "surprise_week", "surprise_max", "surprise_mom", "deep_surprise", "deep_mom", "novelty", "target_mem", "err_day"]
@@ -38,7 +45,7 @@ def h1(dirs):
                        onset=[round(min(on), 3), round(max(on), 3)])
         L.append(f"{name[k]} & {min(a):.2f}--{max(a):.2f} & {min(r):.2f}--{max(r):.2f} & {runs}/{len(X)} & {dw}/{len(conf)} ($p={p:.3f}$) & {min(on):.2f}--{max(on):.2f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
-    holm = {k: sum(x["holm"].get(k, 1) < 0.05 for x in X) for k in ["surprise", "err_day", "novelty"]}
+    adj = [holm_adjusted(x) for x in X]; holm = {k: sum(a.get(k, 1) < 0.025 for a in adj) for k in ["surprise", "err_day", "novelty"]}
     onset = {k: sum(x["diff_vs_risk"]["onset_" + k][1] > 0 for x in X) for k in ["surprise", "err_day", "novelty"]}
     summ.update(holm=holm, onset_runs=onset, n_onsets=[x["n_onsets"] for x in X])
     open(os.path.join(TAB, "tab_review_h1.tex"), "w").write("\n".join(L) + "\n")
